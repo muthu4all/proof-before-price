@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/proof-before-price/spec/schemas/scorecard.schema.json",
+  "title": "Proof Before Price · Scorecard",
+  "description": "What the buyer's harness measured when it ran every preview on the hidden test set: per bidder, per metric, gates passed, metered run cost, the cost of wrong answers, the proof score, and the price, unsealed only after the proof scores were locked. Draft v0.1.",
+  "type": "object",
+  "required": [
+    "spec",
+    "id",
+    "exam",
+    "harness",
+    "scores_locked_at",
+    "price_unsealed_at",
+    "bidders"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec": {
+      "const": "proof-before-price/scorecard/v0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "exam": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "hidden_set_fingerprint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "hidden_set_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Must match the exam's hidden_set.fingerprint.value, so everyone knows which test set produced these numbers."
+        }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "run_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "run_by": {
+          "const": "buyer",
+          "description": "The buyer's harness scores the previews. Bidders never score themselves."
+        },
+        "quality_judges": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "people": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "model_judge": {
+              "type": "boolean"
+            },
+            "model_judge_calibrated_against_people": {
+              "type": "boolean"
+            },
+            "blind": {
+              "type": "boolean"
+            }
+          }
+        },
+        "receipts": {
+          "type": "string",
+          "description": "Where the replayable receipts of each run are kept (Agent Motif M9)."
+        }
+      }
+    },
+    "scores_locked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "price_unsealed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Must be after scores_locked_at (checked by validate.py)."
+    },
+    "bidders": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/bidder_result"
+      }
+    }
+  },
+  "$defs": {
+    "bidder_result": {
+      "type": "object",
+      "required": [
+        "bidder",
+        "preview",
+        "status",
+        "metrics",
+        "gates",
+        "metered_cost",
+        "wrong_answers",
+        "price"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bidder": {
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "fictional": {
+              "type": "boolean"
+            }
+          }
+        },
+        "preview": {
+          "type": "object",
+          "required": [
+            "version",
+            "submitted_at",
+            "artifact_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "approach": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "ranked",
+            "excluded-gate",
+            "withdrawn"
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "points": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "description": "0 to 10 on the exam's fixed scale."
+              },
+              "by_case_type": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "case_type",
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "case_type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "cases": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "wrong": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "missed_problems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "false_flags": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "gates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "threshold",
+              "value",
+              "passed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "boolean"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "boolean"
+                ]
+              },
+              "passed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "metered_cost": {
+          "type": "object",
+          "required": [
+            "per_1000_cases_usd",
+            "measured_by"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "per_1000_cases_usd": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Metered on the exam's cases."
+            },
+            "tokens_per_case": {
+              "type": "number",
+              "minimum": 0
+            },
+            "compute_seconds_per_case": {
+              "type": "number",
+              "minimum": 0
+            },
+            "measured_by": {
+              "const": "buyer-meter",
+              "description": "Run cost is measured in the sandbox, never quoted."
+            },
+            "production_mix_per_1000_usd": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The same meter, weighted to the production mix. Used for the year-one cost."
+            }
+          }
+        },
+        "wrong_answers": {
+          "type": "object",
+          "required": [
+            "by_type",
+            "projection",
+            "projected_year_cost_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "by_type": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "error_type",
+                  "count_on_hidden_set",
+                  "cost_usd_each",
+                  "projected_per_1000"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "error_type": {
+                    "type": "string"
+                  },
+                  "count_on_hidden_set": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cost_usd_each": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "projected_per_1000": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Errors of this type per 1,000 production cases: the hidden-set error rate by case type, applied to the problem card's mix."
+                  }
+                }
+              }
+            },
+            "projected_year_cost_usd": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Errors per 1,000 production cases × cost per error × yearly volume ÷ 1,000, summed over error types."
+            },
+            "projection": {
+              "const": "hidden-set error rates by case type, applied to the production mix"
+            }
+          }
+        },
+        "proof_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Weighted points from every metric except price, out of 10."
+        },
+        "total_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Weighted points with price included, out of 10. Computed only after the price is unsealed."
+        },
+        "price": {
+          "type": "object",
+          "required": [
+            "amount_usd",
+            "unsealed_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "basis": {
+              "type": "string"
+            },
+            "unsealed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "year_one_cost_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Price + production-mix run cost × volume + projected cost of wrong answers."
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "time_to_finish_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "public_sample_accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Accuracy on the public sample, kept for comparison only. It never counts toward the score."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "excluded-gate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "gates": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "passed": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "passed"
+                  ]
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "rank"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ranked"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "proof_score",
+              "rank"
+            ],
+            "properties": {
+              "gates": {
+                "items": {
+                  "properties": {
+                    "passed": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

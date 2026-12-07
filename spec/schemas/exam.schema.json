@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/proof-before-price/spec/schemas/exam.schema.json",
+  "title": "Proof Before Price · Exam",
+  "description": "The buyer's exam, frozen and published before bids open: the public preview question and sample, a manifest of the hidden test set (never its contents), the acceptance gates, the weights, the cost of a wrong answer and the sandbox rules. Draft v0.1.",
+  "type": "object",
+  "required": [
+    "spec",
+    "id",
+    "version",
+    "problem_card",
+    "owner",
+    "frozen_at",
+    "bids_open",
+    "preview_question",
+    "hidden_set",
+    "acceptance_gates",
+    "weights",
+    "cost_of_wrong_answer",
+    "sandbox"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec": {
+      "const": "proof-before-price/exam/v0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "problem_card": {
+      "type": "string",
+      "description": "The id of the Problem Card this exam tests."
+    },
+    "owner": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "The exam owner: accountable for the questions, the hidden set and the weights."
+        },
+        "written_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Roles that helped write it, e.g. a forward deployed engineer, the operations lead."
+        }
+      }
+    },
+    "frozen_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When criteria and weights were frozen. Must be before bids_open (checked by validate.py; JSON Schema can't compare dates)."
+    },
+    "bids_open": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "preview_question": {
+      "type": "object",
+      "required": [
+        "prompt",
+        "sample"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 20
+        },
+        "sample": {
+          "type": "object",
+          "description": "The public sample every bidder gets.",
+          "required": [
+            "count",
+            "masking",
+            "fingerprint"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "masking": {
+              "enum": [
+                "masked",
+                "synthetic",
+                "masked-and-synthetic"
+              ]
+            },
+            "location": {
+              "type": "string"
+            },
+            "fingerprint": {
+              "$ref": "#/$defs/fingerprint"
+            },
+            "case_mix": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "case_type",
+                  "count"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "case_type": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hidden_set": {
+      "type": "object",
+      "description": "A manifest of the hidden test set. It records how many cases, their mix, a fingerprint and the refresh policy. It never holds the cases: there is no field for them, and extra fields are rejected.",
+      "required": [
+        "count",
+        "fingerprint",
+        "case_mix",
+        "refresh_policy",
+        "owner_role",
+        "held_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "case_mix": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "case_type",
+              "count",
+              "with_real_problem"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "case_type": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "adversarial": {
+                "type": "boolean"
+              },
+              "with_real_problem": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "How many cases of this type hold a real problem. Needed to tell missed problems from false flags."
+              }
+            }
+          }
+        },
+        "refresh_policy": {
+          "type": "object",
+          "required": [
+            "rotate_fraction",
+            "every"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "rotate_fraction": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "every": {
+              "type": "string",
+              "description": "e.g. 'each tender round', 'quarterly'."
+            },
+            "keep_unseen_until_end": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Cases nobody, the scoring team included, looks at until the final run."
+            }
+          }
+        },
+        "leakage_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owner_role": {
+          "type": "string"
+        },
+        "held_by": {
+          "const": "buyer"
+        }
+      }
+    },
+    "acceptance_gates": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Pass or fail. A preview that misses any gate is excluded, whatever its price.",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric",
+          "operator",
+          "threshold",
+          "unit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "$ref": "#/$defs/metric"
+          },
+          "operator": {
+            "enum": [
+              ">=",
+              "<=",
+              "=="
+            ]
+          },
+          "threshold": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "const": "accuracy"
+          }
+        },
+        "required": [
+          "metric"
+        ]
+      }
+    },
+    "weights": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Weights sum to 100 (checked by validate.py). Each metric is scored 0 to 10 on a fixed scale, worst to best, set here, never relative to the other bidders.",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric",
+          "weight",
+          "scale"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "$ref": "#/$defs/metric"
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "scale": {
+            "type": "object",
+            "required": [
+              "worst",
+              "best",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "worst": {
+                "type": "number"
+              },
+              "best": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          },
+          "read_after_proof_locked": {
+            "type": "boolean"
+          }
+        },
+        "if": {
+          "properties": {
+            "metric": {
+              "const": "price"
+            }
+          },
+          "required": [
+            "metric"
+          ]
+        },
+        "then": {
+          "required": [
+            "read_after_proof_locked"
+          ],
+          "properties": {
+            "read_after_proof_locked": {
+              "const": true
+            }
+          }
+        }
+      },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "const": "price"
+          }
+        },
+        "required": [
+          "metric"
+        ]
+      }
+    },
+    "cost_of_wrong_answer": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "error_type",
+          "cost_usd"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "error_type": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "cost_usd": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "required": [
+        "time_box_hours",
+        "data",
+        "model_access",
+        "egress",
+        "same_for_every_bidder",
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "environment": {
+          "type": "string"
+        },
+        "time_box_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        },
+        "data": {
+          "enum": [
+            "masked",
+            "synthetic",
+            "masked-and-synthetic"
+          ]
+        },
+        "model_access": {
+          "enum": [
+            "provided-by-buyer",
+            "bring-your-own-metered"
+          ]
+        },
+        "egress": {
+          "const": "none"
+        },
+        "same_for_every_bidder": {
+          "const": true
+        },
+        "code": {
+          "const": "inspected-not-copied"
+        },
+        "meter": {
+          "type": "string",
+          "description": "What the buyer's meter counts: tokens, compute seconds, calls."
+        }
+      }
+    },
+    "preview_fee": {
+      "type": "object",
+      "required": [
+        "amount_usd",
+        "paid_to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "paid_to": {
+          "enum": [
+            "shortlisted",
+            "all-who-submit"
+          ]
+        }
+      }
+    },
+    "ip_terms": {
+      "type": "string",
+      "description": "Who owns what. The buyer keeps nothing it didn't buy."
+    },
+    "post_award_use": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "acceptance-test",
+          "regression-suite",
+          "pay-per-accepted-result"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "fingerprint": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "metric": {
+      "enum": [
+        "accuracy",
+        "quality",
+        "run_cost_per_1000",
+        "wrong_answer_cost_per_1000",
+        "time_to_finish_hours",
+        "latency_p95",
+        "non_functional",
+        "price",
+        "data_stays_in_sandbox",
+        "explains_each_decision"
+      ]
+    }
+  }
+}

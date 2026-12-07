@@ -1,0 +1,136 @@
+{
+  "spec": "proof-before-price/problem-card/v0.1",
+  "id": "kestova-rtm-customs-check",
+  "title": "Check customs paperwork before a container leaves the port",
+  "illustrative": true,
+  "buyer": {
+    "organization": "Kestova Group (fictional)",
+    "unit": "Customs and Compliance, Rotterdam hub",
+    "owner_role": "Head of Customs Operations"
+  },
+  "created": "2027-01-05",
+  "job": {
+    "summary": "Before a container is declared, check that the commercial invoice matches the packing list, that each HS code fits the goods described, and that no document is missing that would get the shipment held. Flag every problem with a reason a customs clerk can act on.",
+    "inputs": [
+      {
+        "name": "commercial_invoice",
+        "description": "The seller's invoice: lines, quantities, values, currency, Incoterms.",
+        "format": "PDF (digital or scanned)"
+      },
+      {
+        "name": "packing_list",
+        "description": "Packages, weights and contents per line.",
+        "format": "PDF or spreadsheet"
+      },
+      {
+        "name": "bill_of_lading",
+        "description": "The carrier's document for the container.",
+        "format": "PDF, often scanned"
+      },
+      {
+        "name": "declared_hs_codes",
+        "description": "The HS codes on the draft declaration.",
+        "format": "JSON from the customs filing system"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "verdict",
+        "description": "Clear to declare, or hold for a person."
+      },
+      {
+        "name": "flags",
+        "description": "Each problem: which documents, which line, what is wrong, how sure."
+      },
+      {
+        "name": "explanation",
+        "description": "One plain sentence per flag a clerk can check in under a minute."
+      }
+    ],
+    "out_of_scope": [
+      "Filing the declaration itself",
+      "Duty and tax calculation"
+    ]
+  },
+  "volume": {
+    "per_year": 20000,
+    "peak_per_day": 180,
+    "unit": "one shipment file (all documents for one container)",
+    "mix": [
+      {
+        "case_type": "clean digital files",
+        "share": 0.76,
+        "problem_rate": 0.05
+      },
+      {
+        "case_type": "scanned bill of lading",
+        "share": 0.16,
+        "problem_rate": 0.1
+      },
+      {
+        "case_type": "missing document",
+        "share": 0.03,
+        "problem_rate": 0.6
+      },
+      {
+        "case_type": "HS-code check",
+        "share": 0.04,
+        "problem_rate": 0.6
+      },
+      {
+        "case_type": "adversarial: look-alike values, altered totals",
+        "share": 0.01,
+        "problem_rate": 0.5
+      }
+    ]
+  },
+  "fits_with": [
+    {
+      "system": "Customs filing system",
+      "interface": "REST API, draft declarations",
+      "direction": "both"
+    },
+    {
+      "system": "Transport management system",
+      "interface": "Shipment events on the message bus",
+      "direction": "reads"
+    },
+    {
+      "system": "Document store",
+      "interface": "Read-only file share per shipment",
+      "direction": "reads"
+    }
+  ],
+  "data_rules": {
+    "residency": "EU only",
+    "masking": "Names, addresses, tax IDs and values masked for any preview; real files never leave the buyer",
+    "personal_data": true,
+    "retention_days": 2555,
+    "may_leave_buyer": false
+  },
+  "cost_of_wrong_answer": [
+    {
+      "error_type": "missed-problem",
+      "description": "A real problem the check didn't flag, found later by customs or the carrier.",
+      "cost_usd": 250,
+      "basis": "Illustrative: a held container's first days, a broker's rework and a customs query, averaged over last year's holds."
+    },
+    {
+      "error_type": "false-flag",
+      "description": "A file flagged that was actually fine.",
+      "cost_usd": 15,
+      "basis": "Illustrative: a clerk's time to check and clear it."
+    }
+  ],
+  "constraints": {
+    "max_run_cost_per_1000_usd": 250,
+    "languages": [
+      "English",
+      "Dutch",
+      "German",
+      "Spanish",
+      "Mandarin"
+    ],
+    "must_explain_each_decision": true
+  }
+}

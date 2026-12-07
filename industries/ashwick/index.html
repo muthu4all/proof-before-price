@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashwick Health Network buys a clinical coding agent on proof · Proof Before Price</title>
+<meta name="description" content="Industry walkthrough: a hospital network buys an AI clinical coding assistant on a hidden exam of 200 masked charts, quality scored blind by senior coders, price read last. Every number is illustrative.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proof-before-price/industries/ashwick/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proof Before Price · Ashwick Health Network, clinical coding">
+<meta property="og:description" content="Five coding agents, 200 hidden charts, quality scored blind by senior coders. Under-coding and over-coding both count as wrong. Illustrative.">
+<meta property="og:url" content="https://muthu4all.github.io/proof-before-price/industries/ashwick/">
+<meta property="og:image" content="https://muthu4all.github.io/proof-before-price/assets/og/ind-ashwick.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proof Before Price · Ashwick Health Network, clinical coding">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proof Before Price · Ashwick Health Network, clinical coding">
+<meta name="twitter:description" content="Five coding agents, 200 hidden charts, quality scored blind by senior coders. Under-coding and over-coding both count as wrong. Illustrative.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proof-before-price/assets/og/ind-ashwick.png">
+<meta name="theme-color" content="#F7F8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('pbp-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/explore.css">
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/explore.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--proof)"/><path d="M9 16.5 L14 21.5 L23.5 11" fill="none" style="stroke:var(--paper)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proof Before Price</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../architecture/">Architecture</a></li>
+    <li><a class="link" href="../../spec/">Spec</a></li>
+    <li><a class="link" href="../../explore/">Explore</a></li>
+    <li><a class="link" href="../../industries/" aria-current="page">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <div class="eyebrow">Industry walkthrough · Healthcare</div>
+    <h1>Same 200 hidden charts. <span class="hl">The cheapest bid got 88 wrong.</span></h1>
+    <p class="lede">It's 6:40 on a Monday morning in Chicago. A senior clinical coder at Ashwick Health Network opens her queue: 212 discharged stays waiting, the oldest nine days old. The first one is 14 pages long. The discharge summary says pneumonia. Page 11, a nursing note, describes a pressure injury. The lab results say the kidneys were struggling. Neither is in the summary's diagnosis list. She'll find them, because she's good. The question Ashwick put out to tender is whether an AI agent can find them too, without inventing anything that isn't there.</p>
+    <p><span class="illus">Illustrative</span> <span class="muted">Ashwick Health Network, the five bidders, every chart and every number on this page are fictional. No patient data was used; the exam is masked and synthetic.</span></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="card-h">
+  <div class="head"><div class="eyebrow">The problem card</div><h2 id="card-h">A coder's second pair of eyes, not a replacement</h2><p>Ashwick runs 70 hospitals in the US, the UK, the Netherlands, the UAE and Singapore, with four different EHRs inherited from earlier deals. This tender starts with its US hospitals, where the coding backlog is longest. Every figure below is illustrative.</p></div>
+  <div class="grid g2">
+    <article class="card"><h3>The job</h3><p>Read a finished inpatient stay (discharge summary, progress and nursing notes, operative notes, lab and imaging reports) and suggest the diagnosis and procedure codes the documentation supports. No more, no fewer. Every code points to the line that supports it. Anything unclear becomes a question for the physician, not a guess.</p></article>
+    <article class="card"><h3>Who asks</h3><p>Ashwick's director of health information, with the coding managers of four Chicago hospitals and the six Midwest hospitals Ashwick bought this year, which run a different EHR from the rest.</p></article>
+    <article class="card"><h3>Volume</h3><p>About 50,000 inpatient charts a year in this first wave. Most are routine single-diagnosis stays; about a quarter carry several conditions at once. If the first wave works, the rest of the US hospitals follow.</p></article>
+    <article class="card"><h3>Code sets</h3><p>The US versions: <a href="https://www.cdc.gov/nchs/icd/icd-10-cm/index.html" target="_blank" rel="noopener">ICD-10-CM</a> for diagnoses, the clinical modification of the World Health Organization's ICD-10, and <a href="https://www.cms.gov/medicare/coding-billing/icd-10-codes" target="_blank" rel="noopener">ICD-10-PCS</a> for inpatient procedures. Both are revised every year.</p></article>
+    <article class="card"><h3>An under-coded chart costs</h3><p><span class="mono">$300</span> on average: a documented condition left off, so legitimate revenue is lost and the record says the patient was less sick than they were.</p></article>
+    <article class="card"><h3>An over-coded chart costs</h3><p><span class="mono">$400</span> on average: an unsupported code on a claim means rework, a corrected claim and audit exposure. It's priced higher on purpose. Lost revenue is a loss. Billing for something the notes don't support is a compliance problem.</p></article>
+    <article class="card"><h3>Who decides</h3><p>A certified coder confirms every chart. The agent suggests. Nothing reaches a claim on the agent's word alone.</p></article>
+    <article class="card"><h3>Gates</h3><p>At least 75% of hidden charts exactly right (the whole code set, nothing missing, nothing extra). Metered run cost at most $900 per 1,000 charts. Finished inside a 72-hour time box. Masked charts never leave the sandbox. Every suggested code cites its line.</p></article>
+  </div>
+  <p style="margin-top:18px">One thing on that card is harsh, and I wrote it that way. The cost of a wrong suggestion counts in full, as if it reached the claim. A coder is the safety net, not the plan. And a confident wrong code is exactly the one a tired coder waves through on chart 60 of the day.</p>
+</section>
+
+<section class="block" aria-labelledby="exam-h">
+  <div class="head"><div class="eyebrow">Writing the exam</div><h2 id="exam-h">An answer key that three senior coders had to agree on</h2></div>
+  <div class="prose">
+    <p>Every bidder got the same preview question and 50 masked charts with their answer codes. Ashwick kept 200 more that nobody outside its scoring team has seen. What makes this exam hard to write, harder than a customs check, is that two good coders don't always agree. So every hidden chart was coded twice, independently, by senior coders, and a third settled the differences. Eleven charts where they still couldn't agree were dropped from the scored set.</p>
+    <p>The charts came from older discharges, masked by Ashwick's privacy team and then checked by a coder to confirm the codes still held. The hidden set leans toward hard cases on purpose: routine stays are 58% of real charts and 30% of the exam.</p>
+  </div>
+  <ol class="steps">
+    <li><div><b>Routine single-diagnosis stays · 60 charts</b><span>One condition, a clean typed summary. Every bidder should get these right. They're there to check that nobody breaks the easy work while chasing the hard.</span></div></li>
+    <li><div><b>Multiple comorbidities · 50 charts</b><span>Diabetes with kidney disease, heart failure, a pressure injury written up only in the nursing notes. The codes that matter most are spread across pages the summary never mentions. Under-coding lives here.</span></div></li>
+    <li><div><b>Scanned or handwritten notes · 35 charts</b><span>A faxed referral, a handwritten operative note, a scanned outside lab report. Most come from the six newly bought hospitals, which still scan a lot of paper.</span></div></li>
+    <li><div><b>Rare or newly added codes · 30 charts</b><span>Conditions Ashwick codes a few times a year, and codes added in this year's update. A preview trained on last year's patterns misses them, or forces them into the nearest familiar code.</span></div></li>
+    <li><div><b>Adversarial · 25 charts</b><span>Notes copied forward from an earlier stay, two notes that contradict each other, a "rule out" that reads like a diagnosis, and a code that looks right and isn't. Over-coding lives here.</span></div></li>
+  </ol>
+  <div class="prose" style="margin-top:22px">
+    <p>Then the weights, frozen and published before a single bid arrived: accuracy 30, <b>quality 30</b>, run cost 5, cost of wrong answers 20, price 15. Quality carries twice the weight it did in <a href="../../explore/">Kestova Group's customs check</a>. In coding, how an answer was reached matters almost as much as the answer. Three senior coders score it blind, with the bidder's name removed: is every code tied to a line that says so, is nothing coded from a suspicion, would I sign it? A model judge helps with volume, calibrated against their marks and never trusted alone.</p>
+    <p class="pull">If your best coders can't agree on a chart, <em>it can't grade anyone's agent.</em></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="bid-h">
+  <div class="head"><div class="eyebrow">The bidders and the sandbox</div><h2 id="bid-h">Five previews, 72 hours, one meter</h2><p>Every bidder worked in the same isolated sandbox on the same masked charts, with every model call routed through Ashwick's meter. Bring any model you like; the meter counts it the same way. All five finished inside the time box.</p></div>
+  <div class="grid g2">
+    <article class="card"><span class="tag t-ai">A · $84k</span><h3>Strathmoor Systems</h3><p>The largest model it could get reads every chart from the first page to the last. Thorough, fluent, and eager: it finds things to code. Some of them aren't supported by the notes. Its meter read $800 per 1,000 exam charts, the highest on the board and still inside the $900 gate.</p></article>
+    <article class="card"><span class="tag t-ai">B · $96k</span><h3>Linnet &amp; Hale</h3><p>A router. Plain code sorts each chart first. A small model codes the routine stays. A large model with the official coding guidelines in its context takes comorbidities, rare codes and contradictions. When it's still unsure, the chart goes to a coder with a question instead of an answer. Its bid team was two forward deployed engineers and a former coding manager.</p></article>
+    <article class="card"><span class="tag t-ai">C · $38k</span><h3>Bramcote Ops</h3><p>A small model on every chart, no special handling for scans. The cheapest bid by a long way, and the fastest to finish: 40 hours.</p></article>
+    <article class="card"><span class="tag t-ai">D · $62k</span><h3>Shimmerline Labs</h3><p>Tuned hard on the 50 public charts, with a polished review screen. Perfect on what it had seen. The hidden set is where we find out what it learned.</p></article>
+    <article class="card" style="grid-column:1/-1"><span class="tag t-ai">E · $88k</span><h3>Cindral Codeworks</h3><p>Compile-once. Its agents spent the 72 hours turning coding conventions and the code tables into rules as code, so on most charts no model runs at all. A model only reads the scans. Its meter read about $46 per 1,000 exam charts, against Strathmoor's $800. If this were a customs check, that would be the headline.</p></article>
+  </div>
+  <p style="margin-top:26px"><b>Run the exam yourself below.</b> Press Play and watch where each preview fails. A red mark on a chart with a real condition is under-coding. A red mark on any other chart is over-coding: a code the notes don't support.</p>
+</section>
+
+<section class="block ex" id="pbp-ex" data-scenario="ashwick" aria-labelledby="ex-h">
+  <script type="application/json" class="pbp-data">{"slug":"ashwick","title":"Ashwick Health Network's clinical coding assistant","unit":"inpatient chart","units":"charts","question":"Read the discharge summary and the notes behind it. Suggest the diagnosis and procedure codes the documentation supports, no more and no fewer, and show the line that supports each one. A certified coder confirms every chart. Every bidder saw the same 50-chart public sample. The buyer keeps 200 more masked charts that no bidder has seen.","missHint":"Under-coding: a documented condition left off the chart, so legitimate revenue is lost and the record understates how sick the patient was. Over-coding (a false flag here) is an unsupported code on a claim.","ffWhat":"rework, a corrected claim and audit exposure","defaults":{"miss":300,"missMin":50,"missMax":2000,"missStep":50,"vol":50000,"vols":[10000,20000,50000,100000,200000,400000],"w":{"acc":30,"qual":30,"run":5,"wrong":20,"price":15}},"buyer":"Ashwick Health Network","job":"clinical coding","seed":7411,"hours":72,"gateAcc":0.75,"gateRun":900,"ffCost":400,"priceScale":150000,"runScale":1200,"wrongScale":[100,60],"types":[{"id":"routine","name":"Routine single-diagnosis stay","label":"Routine","short":"Routine","hid":60,"hidP":10,"pub":22,"pubP":3,"mix":0.58,"prob":0.12,"what":"one admission, one main condition, a clean typed discharge summary","note":"one condition, a clean typed summary"},{"id":"comorb","name":"Multiple comorbidities","label":"Comorbidities","short":"Comorb","hid":50,"hidP":30,"pub":12,"pubP":7,"mix":0.27,"prob":0.55,"what":"diabetes with kidney disease, heart failure, a pressure injury written up only in the nursing notes","note":"conditions spread across many notes"},{"id":"scan","name":"Scanned or handwritten notes","label":"Scanned notes","short":"Scan","hid":35,"hidP":14,"pub":8,"pubP":3,"mix":0.09,"prob":0.35,"what":"a faxed referral, a handwritten operative note, a scanned outside lab report","note":"faxed, handwritten, scanned"},{"id":"rare","name":"Rare or newly added codes","label":"Rare / new","short":"Rare","hid":30,"hidP":18,"pub":5,"pubP":3,"mix":0.04,"prob":0.6,"what":"a condition coded a few times a year, or a code added in this year's update","note":"seen a few times a year, or new"},{"id":"adv","name":"Adversarial","short":"Adv","hid":25,"hidP":13,"pub":3,"pubP":2,"mix":0.02,"prob":0.5,"what":"notes copied forward from an old stay, two notes that contradict, a 'rule out' that reads like a diagnosis, a code that looks right and isn't","note":"copied notes, contradictions, look-alikes"}],"bidders":[{"id":"A","name":"Strathmoor Systems","price":84000,"H":[59,41,27,21,15],"P":[22,11,7,5,2],"qH":8.0,"qP":8.2,"bias":0.6,"cost":[0.62,0.85,0.95,0.9,0.9],"hrs":70,"style":"The largest model reads every chart, start to finish","note":"the largest model reads every chart"},{"id":"B","name":"Linnet & Hale","price":96000,"H":[60,45,30,25,19],"P":[22,11,7,5,3],"qH":8.9,"qP":8.8,"bias":1.2,"cost":[0.06,0.55,0.7,0.6,0.65],"hrs":66,"style":"A router: a small model codes routine stays, a large model with the coding guidelines takes the hard ones, and unsure charts go to a coder","note":"small model for routine, large for hard"},{"id":"C","name":"Bramcote Ops","price":38000,"H":[57,28,9,10,8],"P":[21,9,4,3,1],"qH":5.6,"qP":6.2,"bias":3,"cost":[0.04,0.06,0.05,0.05,0.05],"hrs":40,"style":"A small model on every chart, no handling for scans","note":"a small model, no handling for scans"},{"id":"D","name":"Shimmerline Labs","price":62000,"H":[58,36,22,9,6],"P":[22,12,8,5,3],"qH":6.2,"qP":9.3,"bias":1.5,"demo":true,"cost":[0.3,0.45,0.5,0.45,0.45],"hrs":71,"style":"Tuned hard on the public sample: polished, and brittle off it","note":"tuned hard on the public sample"},{"id":"E","name":"Cindral Codeworks","price":88000,"H":[60,36,25,18,12],"P":[22,10,6,4,2],"qH":6.3,"qP":6.6,"bias":2.5,"compiled":true,"cost":[0.003,0.004,0.25,0.004,0.004],"hrs":68,"style":"Compile-once: the model turned coding rules into code; a model reads only the scans","note":"compile-once: coding rules as code"}]}</script>
+  <div class="head">
+    <div class="eyebrow">The exam</div>
+    <h2 id="ex-h">Ashwick Health Network's clinical coding assistant</h2>
+    <p>Read the discharge summary and the notes behind it. Suggest the diagnosis and procedure codes the documentation supports, no more and no fewer, and show the line that supports each one. A certified coder confirms every chart. Every bidder saw the same 50-chart public sample. The buyer keeps 200 more masked charts that no bidder has seen.</p>
+  </div>
+
+  <div class="ex-card-row">
+    <div class="ex-mini">
+      <h3>The hidden set: 200 charts</h3>
+      <div class="scroll-x"><table class="ex-types">
+        <thead><tr><th>Case type</th><th class="n">Hidden</th><th class="n">Public</th><th class="n hide-sm">Real mix</th></tr></thead>
+        <tbody>
+          <tr><td><b>Routine single-diagnosis stay</b><br><span class="muted">one condition, a clean typed summary</span></td><td class="n">60</td><td class="n">22</td><td class="n hide-sm">58%</td></tr>
+          <tr><td><b>Multiple comorbidities</b><br><span class="muted">conditions spread across many notes</span></td><td class="n">50</td><td class="n">12</td><td class="n hide-sm">27%</td></tr>
+          <tr><td><b>Scanned or handwritten notes</b><br><span class="muted">faxed, handwritten, scanned</span></td><td class="n">35</td><td class="n">8</td><td class="n hide-sm">9%</td></tr>
+          <tr><td><b>Rare or newly added codes</b><br><span class="muted">seen a few times a year, or new</span></td><td class="n">30</td><td class="n">5</td><td class="n hide-sm">4%</td></tr>
+          <tr><td><b>Adversarial</b><br><span class="muted">copied notes, contradictions, look-alikes</span></td><td class="n">25</td><td class="n">3</td><td class="n hide-sm">2%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ex-fine">The hidden set is heavy on hard cases on purpose. Year-one cost uses each bidder's error rate by case type, applied to the real mix of charts.</p>
+    </div>
+    <div class="ex-mini">
+      <h3>Gates and bidders</h3>
+      <ul class="ex-gatelist">
+        <li><b>Accuracy</b> at least 75% on the exam</li>
+        <li><b>Metered run cost</b> at most $900 per 1,000 charts, measured in the sandbox, not quoted</li>
+        <li><b>Finished</b> inside the 72-hour time box</li>
+      </ul>
+      <ul class="ex-bidders">
+        <li><b>A</b> Strathmoor Systems <span class="muted">the largest model reads every chart</span></li>
+        <li><b>B</b> Linnet &amp; Hale <span class="muted">small model for routine, large for hard</span></li>
+        <li><b>C</b> Bramcote Ops <span class="muted">a small model, no handling for scans</span></li>
+        <li><b>D</b> Shimmerline Labs <span class="muted">tuned hard on the public sample</span></li>
+        <li><b>E</b> Cindral Codeworks <span class="muted">compile-once: coding rules as code</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex-bar" role="group" aria-label="Explorer controls">
+    <div class="ex-btns">
+      <button type="button" class="ex-btn primary" data-act="play">Play</button>
+      <button type="button" class="ex-btn" data-act="reset">Reset</button>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-rank-l">Ranking</span>
+      <div class="ex-seg" data-ctl="rank" role="group" aria-labelledby="ex-rank-l">
+        <button type="button" data-v="proof" aria-pressed="true">Proof first</button>
+        <button type="button" data-v="price" aria-pressed="false">Price first</button>
+      </div>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-hid-l">Hidden tests</span>
+      <div class="ex-seg" data-ctl="hidden" role="group" aria-labelledby="ex-hid-l">
+        <button type="button" data-v="on" aria-pressed="true">On</button>
+        <button type="button" data-v="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="ex-fig">
+    <div class="ex-canvas"><canvas role="img" aria-label="Five bidders' previews being marked by the buyer's harness, one lane each. Each lane is an answer sheet of exam cases grouped by case type, filling with green marks for right answers and red marks for wrong ones, with live accuracy, quality and metered run cost, and a sealed price that opens only when the scores lock. The scoreboard and tables below carry the same information as text."></canvas></div>
+    <figcaption>
+      <div class="legend ex-legend">
+        <span><i class="k-ai"></i>AI: each bidder's agent-built preview</span>
+        <span><i class="k-ok"></i>The buyer's harness, right answers, gates passed</span>
+        <span><i class="k-bad"></i>Wrong answer, gate missed</span>
+        <span><i class="k-sys"></i>Procurement systems you already run</span>
+      </div>
+      <p class="ex-cap" id="ex-cap"></p>
+    </figcaption>
+  </figure>
+  <p class="ex-take" id="ex-take" aria-live="polite"></p>
+
+  <div class="ex-split">
+    <div class="ex-panel" data-frozen>
+      <div class="ex-panel-h">
+        <h3>Problem card and weights</h3>
+        <span class="ex-lock" id="ex-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg><span class="lbl">Open: set these before the bids arrive</span></span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-miss">Cost of a missed problem <output data-out="miss"></output></label>
+        <input id="ex-miss" type="range" min="50" max="2000" step="50" value="300" data-ctl="miss">
+        <span class="ex-hint">Under-coding: a documented condition left off the chart, so legitimate revenue is lost and the record understates how sick the patient was. Over-coding (a false flag here) is an unsupported code on a claim. A false flag costs $400 of rework, a corrected claim and audit exposure.</span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-vol">Charts a year <output data-out="vol"></output></label>
+        <input id="ex-vol" type="range" min="0" max="5" step="1" value="2" data-ctl="vol">
+      </div>
+      <h4 class="ex-wh">Weights</h4>
+      <div class="ex-ctl"><label for="ex-w-acc">Accuracy on the exam <output data-out="w-acc"></output></label><input id="ex-w-acc" type="range" min="0" max="50" step="5" value="30" data-ctl="w-acc"></div>
+      <div class="ex-ctl"><label for="ex-w-qual">Quality rubric <output data-out="w-qual"></output></label><input id="ex-w-qual" type="range" min="0" max="50" step="5" value="30" data-ctl="w-qual"></div>
+      <div class="ex-ctl"><label for="ex-w-run">Metered run cost <output data-out="w-run"></output></label><input id="ex-w-run" type="range" min="0" max="50" step="5" value="5" data-ctl="w-run"></div>
+      <div class="ex-ctl"><label for="ex-w-wrong">Cost of wrong answers <output data-out="w-wrong"></output></label><input id="ex-w-wrong" type="range" min="0" max="50" step="5" value="20" data-ctl="w-wrong"></div>
+      <div class="ex-ctl"><label for="ex-w-price">Price <output data-out="w-price"></output></label><input id="ex-w-price" type="range" min="0" max="50" step="5" value="15" data-ctl="w-price"></div>
+      <p class="ex-fine">Rule 1: the exam comes before the bids. Once you press Play these lock, the way they would once bids open. Reset reopens the tender.</p>
+    </div>
+    <div class="ex-panel">
+      <div class="ex-panel-h"><h3>Year-one cost</h3></div>
+      <p class="ex-formula"><b>price</b> + <span class="r">run cost × charts</span> + <span class="w">wrong answers × their cost</span></p>
+      <div class="ex-years" id="ex-year"></div>
+      <div class="legend ex-legend ex-ylegend"><span><i class="k-price"></i>Price</span><span><i class="k-ai"></i>Metered run cost</span><span><i class="k-bad"></i>Wrong answers</span></div>
+      <p class="ex-fine" id="ex-year-note"></p>
+    </div>
+  </div>
+
+  <h3 class="ex-th" id="ex-board-h">Scoreboard</h3>
+  <div class="scroll-x"><table class="ex-board" id="ex-board" aria-labelledby="ex-board-h">
+    <thead><tr><th class="n">Rank</th><th>Bidder</th><th class="n"><span class="hide-sm">Accuracy</span><span class="show-sm">Acc.</span></th><th class="n hide-sm">Quality</th><th class="n hide-sm">Run cost / 1,000</th><th class="n hide-sm">Misses / false flags<br><span class="ex-thsub">per 1,000 real charts</span></th><th class="hide-sm">Gates</th><th class="n">Score</th><th class="n">Price</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Score is out of 100, weighted on scales fixed before the bids: accuracy from 0 at the 75% gate to 100 at 100%, quality ×10, run cost from 100 at $0 to 0 at $1,200 per 1,000, wrong answers from 100 at none to 0 at 100 misses and 60 false flags per 1,000 charts, price from 100 at $0 to 0 at $150k. Under proof first, a bidder that misses any gate is out, whatever its score.</p>
+
+  <h3 class="ex-th" id="ex-fail-h">Where each preview fails</h3>
+  <div class="scroll-x"><table class="ex-fail" id="ex-fail" aria-labelledby="ex-fail-h">
+    <thead><tr><th>Bidder</th><th class="n"><span class="hide-sm">Routine</span><span class="show-sm">Routine</span></th><th class="n"><span class="hide-sm">Comorbidities</span><span class="show-sm">Comorb</span></th><th class="n"><span class="hide-sm">Scanned notes</span><span class="show-sm">Scan</span></th><th class="n"><span class="hide-sm">Rare / new</span><span class="show-sm">Rare</span></th><th class="n"><span class="hide-sm">Adversarial</span><span class="show-sm">Adv</span></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Wrong answers out of the cases marked so far, by case type. Darker red means a bigger share wrong.</p>
+
+  <h3 class="ex-th" id="ex-runs-h">Your runs</h3>
+  <div class="scroll-x"><table class="ex-runs" id="ex-runs" aria-labelledby="ex-runs-h">
+    <thead><tr><th class="n">Run</th><th>Ranking</th><th><span class="hide-sm">Hidden tests</span><span class="show-sm">Hidden</span></th><th class="n hide-sm">Weights A / Q / R / W / P</th><th class="n hide-sm">Miss cost</th><th class="n hide-sm">Charts a year</th><th>Winner</th><th class="n"><span class="hide-sm">Winner&#8217;s real year one</span><span class="show-sm">Real year one</span></th><th class="n hide-sm">Cheapest bid's real year one</th></tr></thead>
+    <tbody><tr class="empty"><td colspan="9" class="muted">Each finished run adds a row. "Real" means measured on the hidden set, whatever the run showed.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="block" aria-labelledby="board-h">
+  <div class="head"><div class="eyebrow">What the scoreboard says</div><h2 id="board-h">Judgment won, and it wasn't close</h2></div>
+  <div class="prose">
+    <p>Proof first picks <b>Linnet &amp; Hale</b>: 179 of 200 hidden charts exactly right (about 90%), quality 8.9 from the blind panel, a score of 66. Strathmoor is second at 82%, and Cindral third. Bramcote (56%) and Shimmerline (66%) miss the 75% gate and are out, whatever their price.</p>
+    <p>Look at where its 21 wrong charts fell. Linnet &amp; Hale got all 60 routine stays right, and its mistakes are spread thinly across the hard types. Strathmoor's are mostly the other kind: on the adversarial charts it coded the "rule out" and the copied-forward history, and across a real year that's about 3,200 unsupported codes. The biggest model on the board was the most likely to over-code.</p>
+  </div>
+  <div class="scroll-x" style="margin:18px 0 22px">
+    <table class="score">
+      <thead><tr><th>Bidder</th><th class="n">Hidden set</th><th class="n">Quality</th><th class="n">Under-coded a year</th><th class="n">Over-coded a year</th><th class="n">Price</th><th class="n">Year-one cost</th></tr></thead>
+      <tbody>
+        <tr class="win"><td>B · Linnet &amp; Hale</td><td class="n">90%</td><td class="n">8.9</td><td class="n">1,530</td><td class="n">1,010</td><td class="n price">$96k</td><td class="n"><b>$0.97M</b></td></tr>
+        <tr><td>A · Strathmoor Systems</td><td class="n">82%</td><td class="n">8.0</td><td class="n">1,870</td><td class="n">3,190</td><td class="n price">$84k</td><td class="n"><b>$1.96M</b></td></tr>
+        <tr><td>E · Cindral Codeworks</td><td class="n">76%</td><td class="n">6.3</td><td class="n">4,620</td><td class="n">1,500</td><td class="n price">$88k</td><td class="n"><b>$2.08M</b></td></tr>
+        <tr class="out"><td>D · Shimmerline Labs</td><td class="n gate">66%, out</td><td class="n">6.2</td><td class="n">4,740</td><td class="n">3,640</td><td class="n price">$62k</td><td class="n"><b>$2.96M</b></td></tr>
+        <tr class="out"><td>C · Bramcote Ops</td><td class="n gate">56%, out</td><td class="n">5.6</td><td class="n">7,350</td><td class="n">5,000</td><td class="n price">$38k</td><td class="n"><b>$4.24M</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">At 50,000 charts a year, $300 per under-coded chart and $400 per over-coded one, each preview's error rate per case type applied to Ashwick's real mix of charts. Year one is price plus metered run cost plus wrong answers. Illustrative.</p>
+  <div class="prose" style="margin-top:20px">
+    <p>Now switch the ranking to <b>Price first</b>. Bramcote goes to the top at $38k, and its real year one is about <b>$4.2 million</b>, more than four times the winner's. On the 50 public charts it scored 76% and would have passed the gate. It was the scanned notes that broke it: 26 of 35 wrong.</p>
+    <p>Turn <b>hidden tests off</b> and Shimmerline wins with a perfect 50 out of 50 and a quality score of 9.3. On the hidden set it gets 66% and its quality drops to 6.2, because the blind panel saw codes chosen by pattern, not by evidence. Its real year one is about $3 million. The rare and newly added codes (21 of 30 wrong) and the adversarial charts (19 of 25) did the most damage.</p>
+    <p class="pull">Even the winner gets about one chart in 20 wrong. <em>That's why a coder confirms every one.</em></p>
+    <h3>Where Compile-Once fits, and where it doesn't</h3>
+    <p>I've argued across the Atlas that an agent should build code that runs, rather than call a model on every case. In Kestova's customs check, at high volume, that's how the priciest bid became the cheapest year. Here it isn't, and I'd rather say so than bend the example.</p>
+    <p>Cindral's rules got all 60 routine stays right for a fraction of a cent each. A whole year of running costs it about $1,300. But a rule can't read a nursing note and decide the patient's kidneys were part of the story. It got 14 of 50 comorbidity charts and 12 of 30 rare codes wrong, almost all of them under-coded, and passed the accuracy gate by a single chart. Change the weights to run cost 50, quality 0, accuracy 20, wrong answers 10 and price 20, and Cindral does top the scoreboard. Its year one at 400,000 charts is still about $16 million, against Linnet &amp; Hale's $7 million. That's the weights telling you what you asked for, not what you need.</p>
+    <p>The honest reading: compile what's routine, and pay for judgment where judgment is the job. If I were Linnet &amp; Hale, I'd license Cindral's rules for the routine slice.</p>
+  </div>
+  <figure class="figure wide-only" style="margin-top:24px">
+    <div class="canvas">
+      <svg viewBox="0 0 1240 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How the winning preview handles a chart. A discharged chart from the EHR goes to a triage step in plain code. Routine stays go to a small model; comorbidities, rare codes and contradictions go to a large model with the coding guidelines; unsure charts go straight to a coder with a question. Every chart ends with a certified coder confirming the codes, and a code that changes the payment group needs a second key from a coding auditor.">
+        <defs><marker id="ash-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-2)"/></marker></defs>
+        <rect x="12" y="160" width="216" height="110" rx="14" style="fill:var(--gray-soft);stroke:var(--gray);stroke-width:2"/>
+        <text x="120" y="206" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Discharged chart</text>
+        <text x="120" y="236" text-anchor="middle" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">from the EHR</text>
+        <rect x="266" y="160" width="200" height="110" rx="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:2"/>
+        <text x="366" y="206" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Triage</text>
+        <text x="366" y="236" text-anchor="middle" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">plain code sorts it</text>
+        <rect x="510" y="22" width="340" height="104" rx="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:2"/>
+        <text x="530" y="64" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Small model</text>
+        <text x="530" y="96" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">routine stays, most of the volume</text>
+        <rect x="510" y="163" width="340" height="104" rx="14" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:2"/>
+        <text x="530" y="205" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Large model + guidelines</text>
+        <text x="530" y="237" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">comorbidities, rare codes, conflicts</text>
+        <rect x="510" y="304" width="340" height="104" rx="14" style="fill:var(--sheet-2);stroke:var(--rule);stroke-width:2;stroke-dasharray:7 6"/>
+        <text x="530" y="346" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Still unsure? No guess</text>
+        <text x="530" y="378" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">to a coder, with a question</text>
+        <rect x="896" y="120" width="330" height="190" rx="16" style="fill:var(--proof-soft);stroke:var(--proof);stroke-width:2.5"/>
+        <text x="916" y="164" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">A certified coder</text>
+        <text x="916" y="194" font-size="21" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">confirms every chart</text>
+        <text x="916" y="236" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">A code that changes the</text>
+        <text x="916" y="262" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">payment group needs a second</text>
+        <text x="916" y="288" font-size="18" style="fill:var(--ink-2);font-family:var(--f-sans)">key from a coding auditor</text>
+        <g style="stroke:var(--ink-2);stroke-width:2.5;fill:none" marker-end="url(#ash-ar)">
+          <path d="M228 215H262" marker-end="url(#ash-ar)"/>
+          <path d="M466 200C488 200 488 74 506 74" marker-end="url(#ash-ar)"/>
+          <path d="M466 215H506" marker-end="url(#ash-ar)"/>
+          <path d="M466 230C488 230 488 356 506 356" marker-end="url(#ash-ar)"/>
+          <path d="M850 74C874 74 870 170 892 170" marker-end="url(#ash-ar)"/>
+          <path d="M850 215H892" marker-end="url(#ash-ar)"/>
+          <path d="M850 356C874 356 870 262 892 262" marker-end="url(#ash-ar)"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption>How the winning preview handles a chart. Amber: the parts the bidder's agents built. Gray: Ashwick's EHR. Green: the person who decides. Every chart ends with a coder. Illustrative.</figcaption>
+  </figure>
+  <figure class="figure fit narrow-only" style="margin-top:24px">
+    <svg viewBox="0 0 340 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How the winning preview handles a chart, step by step: a discharged chart from the EHR, triage in plain code, then one of three paths (small model for routine stays, large model with the coding guidelines for hard charts, or straight to a coder with a question), and finally a certified coder confirms every chart."><defs><marker id="ash-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-2)"/></marker></defs><rect x="6" y="8" width="328" height="70" rx="12" style="fill:var(--gray-soft);stroke:var(--gray);stroke-width:2"/><text x="170" y="37" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Discharged chart</text><text x="170" y="62" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">from the EHR</text><path d="M170 80V104" style="stroke:var(--ink-2);stroke-width:2.5;fill:none" marker-end="url(#ash-ar2)"/><rect x="6" y="108" width="328" height="70" rx="12" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:2"/><text x="170" y="137" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Triage</text><text x="170" y="162" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">plain code picks one of three</text><path d="M170 180V204" style="stroke:var(--ink-2);stroke-width:2.5;fill:none" marker-end="url(#ash-ar2)"/><rect x="6" y="208" width="328" height="70" rx="12" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:2"/><text x="170" y="237" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Small model</text><text x="170" y="262" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">routine stays, most of the volume</text><rect x="6" y="288" width="328" height="70" rx="12" style="fill:var(--amber-soft);stroke:var(--amber);stroke-width:2"/><text x="170" y="317" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Large model + guidelines</text><text x="170" y="342" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">comorbidities, rare, conflicts</text><rect x="6" y="368" width="328" height="70" rx="12" style="fill:var(--sheet-2);stroke:var(--rule);stroke-width:2;stroke-dasharray:6 5"/><text x="170" y="397" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">Still unsure? No guess</text><text x="170" y="422" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">to a coder, with a question</text><path d="M170 440V464" style="stroke:var(--ink-2);stroke-width:2.5;fill:none" marker-end="url(#ash-ar2)"/><rect x="6" y="468" width="328" height="164" rx="14" style="fill:var(--proof-soft);stroke:var(--proof);stroke-width:2.5"/><text x="170" y="504" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">A certified coder</text><text x="170" y="532" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink);font-family:var(--f-serif)">confirms every chart</text><text x="170" y="568" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">A code that changes the payment</text><text x="170" y="592" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">group needs a second key</text><text x="170" y="616" text-anchor="middle" font-size="17" style="fill:var(--ink-2);font-family:var(--f-sans)">from a coding auditor</text></svg>
+    <figcaption>How the winning preview handles a chart. Amber: the parts the bidder's agents built. Gray: Ashwick's EHR. Green: the person who decides. Illustrative.</figcaption>
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="award-h">
+  <div class="head"><div class="eyebrow">The award and after</div><h2 id="award-h">Six weeks in the shadows, then drafts only</h2></div>
+  <div class="prose">
+    <p>Procurement runs as normal from here: references, a security review, the contract and its data protection terms, vendor onboarding. What changes is the evidence it starts from.</p>
+  </div>
+  <ol class="steps">
+    <li><div><b>The award record</b><span>The scorecard, the exact model, prompt and routing versions that sat the exam, the hidden set's fingerprint, the eleven dropped charts, and why Cindral's lower run cost lost to its under-coding. When an audit asks in two years why this agent was chosen, the answer is on file.</span></div></li>
+    <li><div><b>A <a href="https://muthu4all.github.io/agent-motifs/shadow-run/">shadow run</a> before it touches a chart</b><span>For six weeks the agent codes live discharges in the background, unseen, while coders work as they do today. Then the two are compared by case type. If live comorbidity accuracy falls well below the exam's, the rollout waits.</span></div></li>
+    <li><div><b>Pay on proof</b><span>A fixed fee for the build, then a price per chart a coder confirms without changing a code, with a monthly floor. And a check on the incentive that creates: every month, senior coders blind-audit a sample. If the audit finds over-coding the coders let through, those charts are deducted, not paid.</span></div></li>
+    <li><div><b>The exam keeps working</b><span>Every new model, prompt or routing version sits the exam again before it goes live. Every year, when the US code sets change, the rare-and-new slice of the hidden set is rewritten.</span></div></li>
+    <li><div><b>Where its autonomy starts</b><span>In Proven Autonomy terms it starts at L0 for the shadow run, then L1: it drafts, a coder approves every chart. Ashwick has set a ceiling. Routine stays might reach L2 after a year of evidence, with a person reviewing flagged charts and a sample. Everything else stays at L1, however good the record looks.</span></div></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="hard-h">
+  <div class="head"><div class="eyebrow">Hard parts in healthcare</div><h2 id="hard-h">What could go wrong here</h2><p>On the architecture page I said I doubted healthcare would move first. This is why.</p></div>
+  <ul class="hard">
+    <li><b>There isn't always one right answer</b>Coders disagree, and the guidance leaves room for judgment. Dropping the charts nobody can settle is honest, but it also removes some of the hardest real cases from the test.</li>
+    <li><b>Masking can change the codes</b>Notes are full of details that identify people: a rare condition, a small town, a date. Strip them and you can strip the detail that decides the code. Every masked chart needs a coder to recheck it, which is slow and expensive.</li>
+    <li><b>A person confirming isn't automatically a safeguard</b>A coder who sees a confident, well-cited suggestion 200 times a day starts to trust it. Track how often coders change the agent's codes. If that rate falls toward zero while the blind audit still finds errors, the second pair of eyes has closed.</li>
+    <li><b>Paying per accepted chart pulls in a direction</b>Pay per confirmed chart and the vendor gains from codes that are easy to accept, and from extra codes that raise payment. The blind audit and deductions belong in the contract from day one.</li>
+    <li><b>The codes change every year</b>New codes arrive with each annual update, and the exam's answer key goes stale with them. Further out, the <a href="https://www.who.int/standards/classifications/frequently-asked-questions/icd-11-implementation" target="_blank" rel="noopener">WHO's ICD-11</a> came into effect in January 2022, and countries are moving to it on their own timelines.</li>
+    <li><b>One network, several coding systems</b>Ashwick's US exam proves nothing about its other countries. Many countries code with their own national version of ICD-10. Australia, for example, uses <a href="https://www.ihacpa.gov.au/sites/default/files/2025-10/fact_sheet_icd-10-amachiacs_thirteenth_edition.pdf" target="_blank" rel="noopener">ICD-10-AM</a>. Each country Ashwick adds needs its own exam, written by its own coders.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="fit-h">
+  <div class="head"><div class="eyebrow">Where this fits</div><h2 id="fit-h">The method, the motifs, and the honest limit</h2></div>
+  <div class="grid g3 fit">
+    <a class="card" href="../../architecture/"><h3>The architecture</h3><p>Seven parts and five rules: Problem Card, the Exam, the Sandbox, the Scoreboard, the Award, Paid Previews, Pay on Proof.</p><span class="go">Read the architecture &#8594;</span></a>
+    <a class="card" href="../../spec/"><h3>The spec</h3><p>The problem card, exam, scorecard and award record as JSON Schemas, with a complete worked example you can adapt for clinical coding.</p><span class="go">Open the spec &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/cheapest-capable-router/"><h3>Cheapest-Capable Router</h3><p>Linnet &amp; Hale's design: send each chart to the cheapest model that passed its exam, and one tier up when in doubt.</p><span class="go">Agent Motif M7 &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/two-key-action/"><h3>Two-Key Action</h3><p>A code that changes the payment group needs a second key, from a coding auditor, before it reaches a claim.</p><span class="go">Agent Motif M10 &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/compile-once-enterprise/"><h3>Compile-Once</h3><p>Why Cindral ran for almost nothing, and why rules as code fit the routine stays and not the judgment calls.</p><span class="go">See Compile-Once &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proven-autonomy/"><h3>Proven Autonomy</h3><p>The award starts the agent at drafts only. Routine stays may earn more with evidence. Judgment cases keep a person.</p><span class="go">See Proven Autonomy &#8594;</span></a>
+  </div>
+  <p style="margin:30px 0 22px">Would you let a coding agent touch a claim if it had never sat an exam your own coders wrote?</p>
+  <nav class="grid g3 fit walk-nav" aria-label="More walkthroughs"><a class="card" href="../../industries/corvalle/"><div class="eyebrow">Previous walkthrough</div><h3>Corvalle Bank</h3><p>KYC document extraction</p></a><a class="card" href="../../industries/"><div class="eyebrow">All industries</div><h3>Five buyers, five exams</h3><p>Back to the index</p></a><a class="card" href="../../industries/larkmere/"><div class="eyebrow">Next walkthrough</div><h3>Larkmere</h3><p>Customer service agent</p></a></nav>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want this architecture implemented in your organization?</strong> I help teams take it from spec to production.</p><a class="btn primary" href="https://muthu4all.github.io/#work-with-me">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Proof Before Price is an open architecture by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proof-before-price" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

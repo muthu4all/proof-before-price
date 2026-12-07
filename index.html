@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proof Before Price · buy AI on proof, not proposals</title>
+<meta name="description" content="An open architecture by Muthukumar Subramanian for buying AI solutions: bidders build a working preview on the buyer's own question, the buyer's harness scores it on a hidden test set, and price is read last.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proof-before-price/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Proof first. Price last.">
+<meta property="og:description" content="Stop buying AI on 80-page proposals. Ask for a working preview, score it on hidden tests, and read the price last. An open architecture by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/proof-before-price/">
+<meta property="og:image" content="https://muthu4all.github.io/proof-before-price/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proof first. Price last.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proof first. Price last.">
+<meta name="twitter:description" content="Stop buying AI on 80-page proposals. Ask for a working preview, score it on hidden tests, and read the price last. An open architecture by Muthukumar Subramanian.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proof-before-price/assets/og/home.png">
+<meta name="theme-color" content="#F7F8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('pbp-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--proof)"/><path d="M9 16.5 L14 21.5 L23.5 11" fill="none" style="stroke:var(--paper)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proof Before Price</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="./" aria-current="page">Overview</a></li>
+    <li><a class="link" href="architecture/">Architecture</a></li>
+    <li><a class="link" href="spec/">Spec</a></li>
+    <li><a class="link" href="explore/">Explore</a></li>
+    <li><a class="link" href="industries/">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div>
+    <div class="eyebrow">An open architecture for buying AI · v0.1</div>
+    <h1>Proof first. <span class="hl">Price last.</span></h1>
+    <p class="lede">When an agent can write an 80-page proposal overnight, the proposal stops telling you much. Proof Before Price asks every bidder for a <strong>working preview on your own question</strong>, scores it with <strong>your harness on a hidden test set</strong>, with the gates and weights frozen before anyone bids, and <strong>reads the price last</strong>. After the award, the same exam becomes the acceptance test, the regression suite and, if you want, the basis for paying per accepted result.</p>
+    <p class="credit">Concept and architecture by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <div class="actions">
+      <a class="btn primary" href="explore/">Open the explorer</a>
+      <a class="btn" href="architecture/">Read the architecture</a>
+      <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+<div class="wide-only"><svg viewBox="0 0 640 560" role="img" aria-labelledby="hs-t hs-d" xmlns="http://www.w3.org/2000/svg"><title id="hs-t">The exam as a scoreboard</title><desc id="hs-d">Three AI previews run on the same 200 hidden shipment files. Bidder A scores 71 percent, bidder B 94 percent, bidder C 58 percent, below the 70 percent gate. Prices are read last: A 38 thousand dollars, B 52 thousand, C 29 thousand. Price first would pick C. Proof first picks B. Illustrative.</desc><text x="40" y="46" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">HIDDEN TEST SET · 200 FILES</text><text x="606" y="46" font-size="20" font-weight="700" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">PRICE</text><text x="606" y="72" font-size="18" font-weight="400" text-anchor="end" style="fill:var(--price);font-family:var(--f-sans)">read last</text><rect x="40" y="112" width="570" height="96" rx="14" style="fill:var(--sheet-2)"/><text x="58" y="146" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Bidder A</text><rect x="172" y="125" width="120" height="28" rx="14" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="1.5"/><text x="232" y="145" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-sans)">AI preview</text><rect x="58" y="166" width="350" height="26" rx="6" style="fill:var(--sheet)"/><rect x="58" y="166" width="248" height="26" rx="6" style="fill:var(--proof)"/><text x="292.5" y="187" font-size="22" font-weight="700" text-anchor="end" style="fill:var(--sheet);font-family:var(--f-mono)">71%</text><text x="606" y="174" font-size="26" font-weight="600" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">$38k</text><rect x="40" y="230" width="570" height="96" rx="14" style="fill:var(--sheet-2)"/><text x="58" y="264" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Bidder B</text><rect x="172" y="243" width="120" height="28" rx="14" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="1.5"/><text x="232" y="263" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-sans)">AI preview</text><rect x="58" y="284" width="350" height="26" rx="6" style="fill:var(--sheet)"/><rect x="58" y="284" width="329" height="26" rx="6" style="fill:var(--proof)"/><text x="373.0" y="305" font-size="22" font-weight="700" text-anchor="end" style="fill:var(--sheet);font-family:var(--f-mono)">94%</text><text x="606" y="292" font-size="26" font-weight="600" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">$52k</text><circle cx="490" cy="282" r="17" style="fill:var(--proof)"/><path d="M482.35 282.34 L488.3 288.46 L498.5 276.05" fill="none" style="stroke:var(--sheet)" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="348" width="570" height="96" rx="14" style="fill:var(--sheet-2)"/><text x="58" y="382" font-size="22" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Bidder C</text><rect x="172" y="361" width="120" height="28" rx="14" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-width="1.5"/><text x="232" y="381" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--amber-ink);font-family:var(--f-sans)">AI preview</text><rect x="58" y="402" width="350" height="26" rx="6" style="fill:var(--sheet)"/><rect x="58" y="402" width="203" height="26" rx="6" style="fill:var(--red)"/><text x="247.0" y="423" font-size="22" font-weight="700" text-anchor="end" style="fill:var(--sheet);font-family:var(--f-mono)">58%</text><text x="606" y="410" font-size="26" font-weight="600" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">$29k</text><circle cx="490" cy="400" r="17" style="fill:var(--red)"/><path d="M483.88 393.88 L496.12 406.12 M496.12 393.88 L483.88 406.12" style="stroke:var(--sheet)" stroke-width="3.7" stroke-linecap="round"/><line x1="303.0" y1="92" x2="303.0" y2="452" style="stroke:var(--red)" stroke-width="3" stroke-dasharray="8 6"/><text x="303.0" y="478" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--red);font-family:var(--f-mono)">70% gate</text><rect x="40" y="496" width="570" height="52" rx="12" style="fill:var(--proof-soft)"/><text x="58" y="529" font-size="21" font-weight="600" text-anchor="start" style="fill:var(--price);font-family:var(--f-sans)">Price first picks C.</text><text x="606" y="529" font-size="21" font-weight="700" text-anchor="end" style="fill:var(--proof);font-family:var(--f-sans)">Proof first picks B.</text></svg></div><div class="narrow-only"><svg viewBox="0 0 400 470" role="img" aria-label="Three AI previews on the same 200 hidden files: A 71 percent, B 94 percent, C 58 percent, below the 70 percent gate. Prices read last: A 38 thousand dollars, B 52 thousand, C 29 thousand. Price first picks C, proof first picks B. Illustrative." xmlns="http://www.w3.org/2000/svg"><text x="20" y="34" font-size="20" font-weight="700" text-anchor="start" style="fill:var(--ink-2);font-family:var(--f-mono)">200 HIDDEN FILES</text><text x="380" y="34" font-size="20" font-weight="700" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">PRICE</text><rect x="12" y="56" width="376" height="96" rx="14" style="fill:var(--sheet-2)"/><text x="26" y="90" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Bidder A</text><rect x="26" y="108" width="250" height="28" rx="6" style="fill:var(--sheet)"/><rect x="26" y="108" width="178" height="28" rx="6" style="fill:var(--proof)"/><text x="195.5" y="130" font-size="22" font-weight="700" text-anchor="end" style="fill:var(--sheet);font-family:var(--f-mono)">71%</text><text x="380" y="130" font-size="26" font-weight="600" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">$38k</text><rect x="12" y="168" width="376" height="96" rx="14" style="fill:var(--sheet-2)"/><text x="26" y="202" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Bidder B</text><rect x="26" y="220" width="250" height="28" rx="6" style="fill:var(--sheet)"/><rect x="26" y="220" width="235" height="28" rx="6" style="fill:var(--proof)"/><text x="253.0" y="242" font-size="22" font-weight="700" text-anchor="end" style="fill:var(--sheet);font-family:var(--f-mono)">94%</text><text x="380" y="242" font-size="26" font-weight="600" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">$52k</text><circle cx="354" cy="198" r="16" style="fill:var(--proof)"/><path d="M346.8 198.32 L352.4 204.08 L362.0 192.4" fill="none" style="stroke:var(--sheet)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="280" width="376" height="96" rx="14" style="fill:var(--sheet-2)"/><text x="26" y="314" font-size="25" font-weight="700" text-anchor="start" style="fill:var(--ink);font-family:var(--f-serif)">Bidder C</text><rect x="26" y="332" width="250" height="28" rx="6" style="fill:var(--sheet)"/><rect x="26" y="332" width="145" height="28" rx="6" style="fill:var(--red)"/><text x="163.0" y="354" font-size="22" font-weight="700" text-anchor="end" style="fill:var(--sheet);font-family:var(--f-mono)">58%</text><text x="380" y="354" font-size="26" font-weight="600" text-anchor="end" style="fill:var(--price);font-family:var(--f-mono)">$29k</text><circle cx="354" cy="310" r="16" style="fill:var(--red)"/><path d="M348.24 304.24 L359.76 315.76 M359.76 304.24 L348.24 315.76" style="stroke:var(--sheet)" stroke-width="3.5" stroke-linecap="round"/><line x1="201.0" y1="50" x2="201.0" y2="392" style="stroke:var(--red)" stroke-width="3" stroke-dasharray="8 6"/><text x="201.0" y="414" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--red);font-family:var(--f-mono)">70% gate</text><rect x="12" y="426" width="376" height="42" rx="12" style="fill:var(--proof-soft)"/><text x="26" y="453" font-size="20" font-weight="600" text-anchor="start" style="fill:var(--price);font-family:var(--f-sans)">Price first: C</text><text x="380" y="453" font-size="20" font-weight="700" text-anchor="end" style="fill:var(--proof);font-family:var(--f-sans)">Proof first: B</text></svg></div>
+    <figcaption>Three AI previews, the same 200 hidden shipment files, a 70% gate set before anyone bid. The prices sit on the right and get read last. <span class="illus">Illustrative</span></figcaption>
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="prob-h">
+  <div class="head">
+    <div class="eyebrow">The problem</div>
+    <h2 id="prob-h">We still buy AI the way we bought software in 2005</h2>
+    <p>A request for proposal goes out, thick documents come back, a committee scores the writing, and someone opens the price page. That worked, more or less, when writing a proposal took three weeks of real people. It doesn't work now.</p>
+  </div>
+  <div class="grid g3">
+    <article class="card panel bad"><span class="sym" aria-hidden="true">&#10007;</span><h3>The 80-page proposal</h3><p>Three bids run to 84, 91 and 77 pages. All three promise "99%+ accuracy". All three have the same architecture diagram in slightly different colors. At least one was written by an agent overnight, and you can't tell which.</p></article>
+    <article class="card panel bad"><span class="sym" aria-hidden="true">&#10007;</span><h3>The price-first award</h3><p>With nothing to tell the bids apart, the price page decides. The cheapest bid wins, and six months later it falls over on scanned documents nobody tested. "It was the lowest bid" is a weak answer in that meeting.</p></article>
+    <article class="card panel good"><span class="sym" aria-hidden="true">&#10003;</span><h3>Proof first</h3><p>Ask for a preview that runs on your question. Score every preview the same way, on tests the bidders never see. Read the price beside the proof, never above it. "It beat two others on 200 hidden tests, and here's the scorecard" is a strong answer.</p></article>
+  </div>
+  <p class="pull" style="margin-top:34px">A proposal is now the cheapest thing to fake. <em>A running preview is the hardest.</em></p>
+</section>
+
+<section class="block" aria-labelledby="parts-h">
+  <div class="head">
+    <div class="eyebrow">The architecture</div>
+    <h2 id="parts-h">Seven parts</h2>
+    <p>Most of these are things good buyers half-do already. The architecture puts them in order and makes each one a document you can keep. The AI parts are marked amber, the systems you already run gray, and the checks green, as everywhere in the Atlas.</p>
+  </div>
+  <ol class="parts">
+    <li><span class="q">Q1</span><h3>Problem Card</h3><p>The job in business terms: what goes in, what must come out, the volume, the systems it must fit, the data rules, and what a wrong answer costs, by type of error.</p></li>
+    <li class="ok"><span class="q">Q2</span><h3>The Exam</h3><p>A public preview question with a small masked sample, a hidden test set the buyer keeps, and the gates and weights, all frozen before bids open.</p></li>
+    <li class="ai"><span class="q">Q3</span><h3>The Sandbox</h3><p>The same isolated environment for every bidder: masked or synthetic data, metered model access, the same 24 to 72 hours. Nothing leaves. Bidders' agent teams build here.</p></li>
+    <li class="ok"><span class="q">Q4</span><h3>The Scoreboard</h3><p>The buyer's harness runs each preview on the hidden tests: accuracy by case type, a quality rubric, metered run cost, latency and the cost of wrong answers. Price stays sealed until the scores are locked.</p></li>
+    <li class="sys"><span class="q">Q5</span><h3>The Award</h3><p>Shortlist, references, the normal contract, purchase order and vendor onboarding, unchanged. An award record keeps the scorecard and versions, so "why did we pick it?" has an answer.</p></li>
+    <li><span class="q">Q6</span><h3>Paid Previews</h3><p>Shortlisted bidders get a small fixed fee, so good teams take part and nobody builds for free.</p></li>
+    <li class="ok wide"><span class="q">Q7</span><h3>Pay on Proof</h3><p>The exam outlives the award. It's the acceptance test at go-live, the regression suite on every new version, and, if you want, a price per accepted result with a floor. The results start the winner's track record in Proven Autonomy, at the level its exam supports, not with full trust.</p></li>
+  </ol>
+  <div class="legend" aria-label="Color key"><span><i class="k-ai"></i>AI parts</span><span><i class="k-sys"></i>Systems you already run</span><span><i class="k-ok"></i>Checks and proof</span></div>
+</section>
+
+<section class="block" aria-labelledby="rules-h">
+  <div class="head">
+    <div class="eyebrow">What makes it fair</div>
+    <h2 id="rules-h">Five rules</h2>
+    <p>Without these, a preview contest is a beauty parade with extra steps. With them, it's an exam that a losing bidder can't reasonably argue with.</p>
+  </div>
+  <div class="rules">
+    <article class="rule"><div class="n">Rule 1</div><h3>Exam before bids</h3><p>Criteria and weights are frozen and published, all but the hidden set, before anyone bids.</p></article>
+    <article class="rule"><div class="n">Rule 2</div><h3>Hidden stays hidden</h3><p>The hidden set never leaves the buyer, gets refreshed, and is checked for leaks.</p></article>
+    <article class="rule"><div class="n">Rule 3</div><h3>Same sandbox, same meter</h3><p>Run cost is measured, not quoted.</p></article>
+    <article class="rule"><div class="n">Rule 4</div><h3>Price read last</h3><p>The price is unsealed only after the proof scores are locked.</p></article>
+    <article class="rule"><div class="n">Rule 5</div><h3>The exam outlives the award</h3><p>It becomes acceptance, regression and the basis for payment.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ex-h">
+  <div class="head">
+    <div class="eyebrow">A worked example</div>
+    <h2 id="ex-h">Kestova's customs check, scored two ways</h2>
+    <p>Kestova Group, a fictional logistics group from the Atlas cast, wants an AI agent that checks customs paperwork at its Rotterdam hub before a container is declared. Five shortlisted bidders, the same 48 hours, the same 200 hidden shipment files.</p>
+  </div>
+  <div class="scroll-x">
+    <table class="score">
+      <thead><tr><th>Bidder (fictional)</th><th class="n">Hidden tests</th><th class="n">Quality</th><th class="n">Run cost / 1,000</th><th class="n">Price</th><th class="n">Year-one cost</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr class="win"><td><b>B</b> · Meridel Works</td><td class="n">94%</td><td class="n">9.1</td><td class="n">$227</td><td class="n price">$52,000</td><td class="n">$86,477</td><td><b class="ok">Ranked 1</b></td></tr>
+        <tr><td><b>E</b> · Tollbridge Codeworks</td><td class="n">90%</td><td class="n">7.6</td><td class="n">$18</td><td class="n price">$72,000</td><td class="n">$115,446</td><td>Ranked 2</td></tr>
+        <tr><td><b>A</b> · Harlow &amp; Penn Systems</td><td class="n">71%</td><td class="n">7.2</td><td class="n">$98</td><td class="n price">$38,000</td><td class="n">$271,758</td><td>Ranked 3</td></tr>
+        <tr class="out"><td><b>D</b> · Glossmere Labs</td><td class="n gate">65%</td><td class="n">6.4</td><td class="n">$169</td><td class="n price">$44,000</td><td class="n">$283,525</td><td class="bad">100% on the public sample, missed the gate</td></tr>
+        <tr class="out"><td><b>C</b> · Brantley Ops</td><td class="n gate">58%</td><td class="n">6.0</td><td class="n">$50</td><td class="n price">$29,000</td><td class="n">$308,308</td><td class="bad">Missed the 70% gate</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:18px">On price alone, Brantley Ops wins at $29k. On proof, it doesn't make the cut. Count a year of wrong answers at 20,000 files and that $29k bid costs about $308k; the $52k winner costs about $86k. Glossmere Labs scored 100% on the public sample everyone had seen, and 65% on the hidden set. That's why the hidden set exists. <span class="illus">All numbers illustrative</span></p>
+  <div class="actions" style="margin-top:8px"><a class="btn" href="architecture/#scoring">See how the score is worked out</a><a class="btn" href="explore/">Run it yourself</a><a class="btn" href="industries/">See it in five industries</a></div>
+</section>
+
+<section class="block" aria-labelledby="now-h">
+  <div class="head">
+    <div class="eyebrow">Why now</div>
+    <h2 id="now-h">Buyers are already being told to test before they award</h2>
+    <p>This isn't only my opinion. Public buyers in the US are already under instructions that point the same way.</p>
+  </div>
+  <div class="grid g2">
+    <blockquote class="quote"><p>"When evaluating proposals agencies must, to the greatest extent practicable, test proposed solutions to understand the capabilities and limitations of any offered AI system or service."</p><cite>US Office of Management and Budget, memo M-25-22, <a href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf" target="_blank" rel="noopener">Driving Efficient Acquisition of Artificial Intelligence in Government</a> (3 April 2025), Section 4(d)</cite></blockquote>
+    <div class="prose">
+      <p>The same memo asks for "detailed demonstrations and tests" in scenarios that closely reflect the real operating environment, and says evaluation data for ongoing testing "should not be accessible to the vendor". That's a hidden test set in all but name.</p>
+      <p>The Open Contracting Partnership's <a href="https://buyingai.open-contracting.org/chapter/11-planning-and-procurement-strategy-tips" target="_blank" rel="noopener">Buying AI</a> guide asks buyers how they might "safely test" their assumptions and options before the formal process starts, and lists "access to sandbox or trial environments for iterative testing" among its <a href="https://buyingai.open-contracting.org/chapter/14-evaluation-tips" target="_blank" rel="noopener">evaluation tips</a>.</p>
+      <p>What's missing is the how. Proof Before Price is my attempt at the how.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="pay-h">
+  <div class="head">
+    <div class="eyebrow">The opportunity</div>
+    <h2 id="pay-h">Who will pay for this</h2>
+    <p>Enterprises buying AI systems they can't afford to get wrong. Public buyers, who already run formal evaluations and now have to show they tested. And the bidders themselves, because a fair exam is the best chance a small, excellent team will ever get against a large one.</p>
+  </div>
+  <div class="grid g2">
+    <article class="card"><span class="tag t-ok">Platforms</span><h3>Preview-procurement platforms</h3><p>Post the problem, issue the sandbox, run the hidden tests, lock the scores, unseal the prices, pay the preview fees. Today buyers stitch this together from an e-sourcing tool and an evaluation harness.</p></article>
+    <article class="card"><span class="tag t-ok">Services</span><h3>Exam writing and evaluations as a service</h3><p>Independent teams that write the Problem Card, the hidden set and the gates for a buyer, so the buyer isn't grading homework it doesn't understand. Writing the exam is the hardest part, so it's where the value is.</p></article>
+    <article class="card"><span class="tag t-ai">Infrastructure</span><h3>Sandbox and masked-data hosting</h3><p>Isolated, metered environments with realistic masked or synthetic data for customs files, claims, invoices or patient letters, ready for a preview in a day.</p></article>
+    <article class="card"><span class="tag t-ai">People</span><h3>The forward deployed engineer, on both sides</h3><p>A forward deployed engineer (FDE) works inside the customer's problem and ships working software there, not slides. The buyer needs one to write the exam. The bidder's whole bid team may be one FDE directing a bench of agents for two days. The titles are still settling: FDE, solutions engineer, AI deployment engineer.</p></article>
+  </div>
+</section>
+
+<section class="block fit" aria-labelledby="fit-h">
+  <div class="head">
+    <div class="eyebrow">Part of the Atlas</div>
+    <h2 id="fit-h">The question it answers</h2>
+    <p>Compile-Once asks how agents build work that runs without a model. Proven Autonomy asks how much an agent may do alone. Proof Before Price asks the question before both: <strong>which agent or solution do we buy?</strong></p>
+  </div>
+  <div class="grid g3">
+    <a class="card" href="https://muthu4all.github.io/compile-once-enterprise/"><span class="tag t-sys">Architecture</span><h3>Compile-Once</h3><p>The LLM builds, code runs. A bidder whose preview compiles its checks to code shows a low metered run cost, and the scoreboard rewards it.</p><span class="go">Compile-Once &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proven-autonomy/"><span class="tag t-sys">Architecture</span><h3>Proven Autonomy</h3><p>The award doesn't hand the winner full trust. Its exam results start its track record at the level they support, and it earns the rest.</p><span class="go">Proven Autonomy &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/"><span class="tag t-sys">Patterns</span><h3>Agent Motifs</h3><p>Shadow Run for the trial after the award, Replayable Receipt for scoring evidence anyone can replay, Cheapest-Capable Router for keeping run cost honest.</p><span class="go">Agent Motifs &#8594;</span></a>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="go-h">
+  <div class="head">
+    <h2 id="go-h">Run the exam yourself</h2>
+    <p>Change the weights, move the gate, set what a wrong answer costs, and watch the ranking move from price first to proof first.</p>
+  </div>
+  <div class="actions" style="margin-top:0">
+    <a class="btn primary" href="explore/">Open the explorer</a>
+    <a class="btn" href="architecture/">Read the architecture</a>
+    <a class="btn" href="industries/">Five industries, five exams</a>
+    <a class="btn" href="spec/">See the spec</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want this architecture implemented in your organization?</strong> I help teams take it from spec to production.</p><a class="btn primary" href="https://muthu4all.github.io/#work-with-me">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Proof Before Price is an open architecture by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proof-before-price" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

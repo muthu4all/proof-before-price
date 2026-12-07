@@ -1,0 +1,104 @@
+{
+  "spec": "proof-before-price/award-record/v0.1",
+  "id": "kestova-rtm-customs-award-2027-01",
+  "illustrative": true,
+  "exam": {
+    "id": "kestova-rtm-customs-exam",
+    "version": "1.0",
+    "hidden_set_fingerprint": "f31825bbc3533fc49d79b0daf86dfaab83ac0ee0b32b2ea704f12342b6b941e3"
+  },
+  "scorecard": "kestova-rtm-customs-scorecard-r1",
+  "decision": {
+    "decided_at": "2027-02-08T10:00:00Z",
+    "rationale": "Meridel Works ranked first on the frozen weights: 94% on 200 hidden files, the best quality score and the lowest projected year-one cost ($86,477). It was not the cheapest bid. The cheapest bid missed the 70% accuracy gate on scanned bills of lading, and one bidder that scored 100% on the public sample scored 65% on the hidden set.",
+    "approvers": [
+      {
+        "role": "Head of Customs Operations"
+      },
+      {
+        "role": "Procurement lead, Europe"
+      },
+      {
+        "role": "Chief Information Security Officer"
+      }
+    ],
+    "shortlist": [
+      "bidder-a",
+      "bidder-b",
+      "bidder-c",
+      "bidder-d",
+      "bidder-e"
+    ],
+    "references_checked": true,
+    "deviations_from_ranking": ""
+  },
+  "winner": {
+    "bidder_id": "bidder-b",
+    "name": "Meridel Works",
+    "preview_version": "1.0",
+    "artifact_sha256": "65471f5ab5238b1ed9ac2f2b597565d49add6a75dc1bbedd2a738233e77d1b95",
+    "rank": 1,
+    "proof_score": 7.79,
+    "price_usd": 52000
+  },
+  "procurement": {
+    "contract_ref": "KG-EU-2027-0142",
+    "purchase_order_ref": "PO-RTM-558120",
+    "vendor_onboarding": "in-progress",
+    "system": "The group's existing e-sourcing and contract system, unchanged"
+  },
+  "preview_fees_paid": [
+    {
+      "bidder_id": "bidder-a",
+      "amount_usd": 5000
+    },
+    {
+      "bidder_id": "bidder-b",
+      "amount_usd": 5000
+    },
+    {
+      "bidder_id": "bidder-c",
+      "amount_usd": 5000
+    },
+    {
+      "bidder_id": "bidder-d",
+      "amount_usd": 5000
+    },
+    {
+      "bidder_id": "bidder-e",
+      "amount_usd": 5000
+    }
+  ],
+  "losing_previews": "returned-and-deleted",
+  "after_award": {
+    "acceptance_test": {
+      "uses_exam": true,
+      "refreshed_hidden_set": true,
+      "gate": "At least 92% on a refreshed 200-file hidden set, on Kestova's production integration, before go-live"
+    },
+    "shadow_run": {
+      "days": 30,
+      "pattern": "Agent Motif M8 Shadow Run: runs beside the clerks, flags recorded, nothing acted on"
+    },
+    "regression": {
+      "on_every_new_version": true,
+      "covers": [
+        "model",
+        "prompt",
+        "tools",
+        "code"
+      ]
+    },
+    "pay_on_proof": {
+      "enabled": true,
+      "price_per_accepted_result_usd": 0.75,
+      "monthly_floor_usd": 1000,
+      "accepted_means": "A file whose verdict and flags a clerk accepts without changes, or that customs clears without a query"
+    },
+    "autonomy_start": {
+      "level": "L1",
+      "action_class": "Flag a customs-document problem, Rotterdam",
+      "basis": "94% on the exam supports drafting flags for a clerk to approve (L1 Draft), not acting alone. The track record starts here."
+    }
+  }
+}

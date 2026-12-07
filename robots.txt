@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muthu4all.github.io/proof-before-price/sitemap.xml

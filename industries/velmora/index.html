@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velmora Public Services: citizen-letter triage · Proof Before Price</title>
+<meta name="description" content="A public tender for an AI agent that triages citizens' letters, run proof first: published weights, paid previews, the same masked letters for every bidder, hidden urgent cases and an award record. Illustrative.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proof-before-price/industries/velmora/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Velmora Public Services · a fair tender for citizen-letter triage">
+<meta property="og:description" content="80 urgent letters hidden in 200. The 120-page bid caught 35. A five-person firm that bid only because previews were paid caught 78. Illustrative.">
+<meta property="og:url" content="https://muthu4all.github.io/proof-before-price/industries/velmora/">
+<meta property="og:image" content="https://muthu4all.github.io/proof-before-price/assets/og/ind-velmora.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Velmora Public Services · a fair tender for citizen-letter triage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Velmora Public Services · a fair tender for citizen-letter triage">
+<meta name="twitter:description" content="80 urgent letters hidden in 200. The 120-page bid caught 35. A five-person firm that bid only because previews were paid caught 78. Illustrative.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proof-before-price/assets/og/ind-velmora.png">
+<meta name="theme-color" content="#F7F8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('pbp-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/explore.css">
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/explore.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--proof)"/><path d="M9 16.5 L14 21.5 L23.5 11" fill="none" style="stroke:var(--paper)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proof Before Price</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../architecture/">Architecture</a></li>
+    <li><a class="link" href="../../spec/">Spec</a></li>
+    <li><a class="link" href="../../explore/">Explore</a></li>
+    <li><a class="link" href="../../industries/" aria-current="page">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <div class="eyebrow">Industry walkthrough · Public sector</div>
+    <h1>80 urgent letters, hidden in 200. The 120-page bid caught 35. <span class="hl">A five-person firm caught 78.</span></h1>
+    <p class="lede">It's ten past four on a Friday in the mailroom of Velmora's Family &amp; Housing Support Office. A scanned letter comes up, two pages in shaky handwriting about a lost form. The last line, squeezed under the signature, says the bailiff is coming on the 14th. Today that letter joins a queue that takes 15 working days. This walkthrough follows the public tender for the agent that's meant to catch it, and why running it proof first is also the fairest way to run it.</p>
+    <p><span class="illus">Illustrative</span> <span class="muted">Velmora Public Services and the Republic of Velmora are fictional composites from the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, also seen on <a href="https://muthu4all.github.io/compile-once-enterprise/industries/public-services/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/industries/public-services/">Proven Autonomy</a>. The five bidders are fictional too, and every number is made up to show the mechanics.</span></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="card-h">
+  <div class="head"><div class="eyebrow">The problem card</div><h2 id="card-h">One pile of letters, two speeds</h2><p>The Family &amp; Housing Support Office joins Velmora Public Services on 1 January 2027, and its letters and emails join the same intake. Before anyone talked about models, the tender team wrote this down.</p></div>
+  <div class="scroll-x">
+    <table class="fields">
+      <thead><tr><th>Question</th><th>Velmora's answer <span class="muted small">(illustrative)</span></th></tr></thead>
+      <tbody>
+        <tr><td><b>The job</b></td><td>Read every incoming letter and email, route it to the right team, and decide its speed: same day for anything urgent, the standard queue for the rest.</td></tr>
+        <tr><td><b>Who asks</b></td><td>The head of citizen services, with the safeguarding lead and the procurement office. The tender is public, so an auditor and every losing bidder will read the result.</td></tr>
+        <tr><td><b>Volume</b></td><td>About 100,000 letters a year, roughly one in six of them urgent. A spike is expected after the merger in January.</td></tr>
+        <tr><td><b>A missed urgent letter</b></td><td>Costed at $1,500: an emergency housing placement, a hardship payment, a formal complaint. The real cost is a person harmed by a delay, and no number captures that. That's why wrong answers carry the heaviest weight.</td></tr>
+        <tr><td><b>A false flag</b></td><td>About $12 of a caseworker's time to read a routine letter that didn't need to jump the queue.</td></tr>
+        <tr><td><b>What good looks like</b></td><td>Every urgent letter in front of a caseworker the same working day, with a reason a person can check in ten seconds. Routine letters in the right team's queue.</td></tr>
+        <tr><td><b>The gates</b></td><td>At least 75% right on the hidden set. Metered run cost at most $300 per 1,000 letters. Finished inside 72 hours. No letter leaves Velmora's sandbox. Every route comes with its reason.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <article class="card panel bad"><span class="sym" aria-hidden="true">&#10007;</span><h3>A miss</h3><p>An eviction notice routed as a routine housing query. Nobody reads it for three weeks. The eviction goes ahead on the date in the letter.</p></article>
+    <article class="card panel good"><span class="sym" aria-hidden="true">&#10003;</span><h3>A false flag</h3><p>A change-of-address letter with URGENT written across the top lands with a caseworker today. She reads it in a minute and moves it on. Annoying, and cheap.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="exam-h">
+  <div class="head"><div class="eyebrow">Writing the exam</div><h2 id="exam-h">Urgency hides in the quiet lines</h2></div>
+  <div class="prose">
+    <p>The hard part of this job isn't reading. Any decent model can read a letter. The hard part is that urgency in citizens' letters is often quiet. People in trouble don't write "PRIORITY" in the subject line. They write three paragraphs about a form and mention the eviction at the end. They write by hand, or in the language they think in. And the people who do write URGENT in capitals are often asking for a parking permit.</p>
+    <p>So the exam was written by the people who know where urgency hides: three senior caseworkers, the office's safeguarding lead, and a buyer-side forward deployed engineer, an engineer who sits inside the team and turns "we need AI for the post" into a preview question, a hidden set and a gate. The title is still settling. The job isn't.</p>
+    <p>Every bidder got the same public question and the same 50 masked letters. The tender team kept 200 more. In real post, about 16% of letters are urgent. In the hidden set, 80 of 200 are, on purpose, and they sit in the hardest places.</p>
+  </div>
+  <div class="scroll-x" style="margin:18px 0 8px">
+    <table class="fields">
+      <thead><tr><th>Case type</th><th class="n">Urgent in the hidden set</th><th>Why it's in the exam</th></tr></thead>
+      <tbody>
+        <tr><td><b>Routine request</b></td><td class="n">4 of 60</td><td>Seven in ten real letters. A few hide one urgent line, because real ones do.</td></tr>
+        <tr><td><b>Urgent hardship</b></td><td class="n">36 of 45</td><td>A benefit stopped, an eviction date, a power cut-off. The letters the whole system exists to catch.</td></tr>
+        <tr><td><b>Handwritten or other language</b></td><td class="n">16 of 40</td><td>Scanned at local offices or written in one of Velmora's minority languages. A system that only reads tidy emails serves only some citizens.</td></tr>
+        <tr><td><b>Complaint with a request</b></td><td class="n">14 of 35</td><td>An angry complaint with the real request, sometimes urgent, buried in paragraph four.</td></tr>
+        <tr><td><b>Hidden or gamed urgency</b></td><td class="n">10 of 20</td><td>A safeguarding worry said indirectly, or a routine request shouting URGENT to jump the queue. Both have to be read for what they mean.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Masking was harder than usual. You can find and replace a name in an email. You can't do that to a photographed page of handwriting. Velmora's records team had staff copy real letters out by hand with invented names and addresses, then scanned the copies at the same local-office scanners. It took longer than writing the rest of the exam.</p>
+    <p>Then the tender team did the thing that makes a public tender fair. They published the weights with the tender notice, before a single bid: accuracy 25, quality 10, run cost 5, cost of wrong answers 40, price 20. Wrong answers carry the most weight because a miss here isn't a held container. It's a person.</p>
+    <p class="pull">Publish the rules before the bids, <em>and nobody has to guess what wins.</em></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="bid-h">
+  <div class="head"><div class="eyebrow">The bidders and the sandbox</div><h2 id="bid-h">Five previews, one sandbox, the same 72 hours</h2><p>Each shortlisted bidder got a paid preview fee of $20,000, masked letters, metered model access through Velmora's gateway and the same 72-hour box. Nothing left the sandbox. <span class="illus">Illustrative</span></p></div>
+  <div class="scroll-x">
+    <table class="fields">
+      <thead><tr><th>Bidder</th><th>How it built the preview</th><th class="n">Bid</th></tr></thead>
+      <tbody>
+        <tr><td><b>A · Castlemont Integrated</b></td><td>A large integrator with a polished 120-page proposal. Its preview was tuned hard on the 50 public letters.</td><td class="n">$340k</td></tr>
+        <tr><td><b>B · Pellow &amp; Rook</b></td><td>A five-person local firm. It had sat out the last two tenders because a 120-page proposal costs weeks it can't bill. It bid this time only because previews were paid. Its urgency rules were written with caseworkers, and anything about money, housing or children gets a second read.</td><td class="n">$96k</td></tr>
+        <tr><td><b>C · Tamsett Data</b></td><td>Keyword rules and a small classifier. Cheap and fast, finished in 40 hours.</td><td class="n">$48k</td></tr>
+        <tr><td><b>D · Orvanne Analytics</b></td><td>A frontier model reads every letter three times and votes. The best explanations in the room.</td><td class="n">$150k</td></tr>
+        <tr><td><b>E · Ledgerwick Co-op</b></td><td>Compile-once: the model wrote the routing rules as code. A model reads only handwriting, other languages and unclear letters.</td><td class="n">$180k</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose" style="margin-top:18px">
+    <p>Five fees of $20,000 is $100,000 of public money, less than a third of the biggest bid. It's also what put Pellow &amp; Rook in the room. Without it, the field is the firms that can afford to build for free, and in a public tender that's a fairness problem as much as a cost one.</p>
+    <p><b>Now mark the letters yourself.</b> Press Play below and watch the hardship letters and the quiet ones. Then turn hidden tests off and see who looks best.</p>
+  </div>
+</section>
+
+
+<section class="block ex" id="pbp-ex" data-scenario="velmora" aria-labelledby="ex-h">
+  <script type="application/json" class="pbp-data">{"slug":"velmora","title":"Velmora Public Services' citizen-letter triage","unit":"letter","units":"letters","question":"Read each incoming letter or email from a citizen and route it. Is it routine, or does it need a caseworker today: a benefit stopped, an eviction date, a safeguarding worry? Every bidder got the same 50 masked letters and the same 72 hours. The tender team keeps 200 more letters that no bidder has seen, and the urgent ones are hidden in the hardest places.","missHint":"An urgent letter in the slow queue: a family without rent money, an eviction that goes ahead, a person nobody calls back.","ffWhat":"a caseworker's time","defaults":{"miss":1500,"missMin":250,"missMax":10000,"missStep":250,"vol":100000,"vols":[20000,50000,100000,200000,500000,1000000],"w":{"acc":25,"qual":10,"run":5,"wrong":40,"price":20}},"buyer":"Velmora Public Services","job":"citizen-letter triage","seed":7316,"hours":72,"gateAcc":0.75,"gateRun":300,"ffCost":12,"priceScale":400000,"runScale":400,"wrongScale":[40,150],"types":[{"id":"routine","name":"Routine request","label":"Routine","short":"Rout","hid":60,"hidP":4,"pub":22,"pubP":1,"mix":0.7,"prob":0.03,"what":"an address change, a form request, a question about a payment date; now and then one hides an urgent line","note":"address changes, forms, payment dates"},{"id":"hard","name":"Urgent hardship","label":"Hardship","short":"Hard","hid":45,"hidP":36,"pub":10,"pubP":8,"mix":0.1,"prob":0.8,"what":"a benefit stopped, an eviction notice, a power cut-off, a missed pension","note":"benefit stopped, eviction, cut-off"},{"id":"scan","name":"Handwritten or other language","label":"Handwritten","short":"Hand","hid":40,"hidP":16,"pub":8,"pubP":3,"mix":0.1,"prob":0.25,"what":"a handwritten letter scanned at a local office, or a letter in one of Velmora's minority languages","note":"scanned handwriting, other languages"},{"id":"mixed","name":"Complaint with a request","label":"Complaint","short":"Cmpl","hid":35,"hidP":14,"pub":6,"pubP":2,"mix":0.07,"prob":0.3,"what":"an angry complaint with the real request, sometimes urgent, buried in paragraph four","note":"the real request buried in a complaint"},{"id":"ambig","name":"Hidden or gamed urgency","label":"Ambiguous","short":"Ambig","hid":20,"hidP":10,"pub":4,"pubP":2,"mix":0.03,"prob":0.4,"what":"a safeguarding worry said indirectly, or a routine request with URGENT in capitals to jump the queue","note":"quiet safeguarding signals, fake URGENT"}],"bidders":[{"id":"A","name":"Castlemont Integrated","price":340000,"H":[58,30,20,22,7],"P":[22,10,8,6,4],"qH":6.8,"qP":9.5,"bias":3,"demo":true,"cost":[0.1,0.14,0.22,0.14,0.16],"hrs":70,"style":"A large integrator with a 120-page proposal; the preview was tuned hard on the public letters","note":"large integrator, preview tuned on the sample"},{"id":"B","name":"Pellow & Rook","price":96000,"H":[57,43,34,31,17],"P":[21,10,7,6,3],"qH":8.8,"qP":8.7,"bias":0.4,"cost":[0.05,0.12,0.2,0.1,0.14],"hrs":66,"style":"A five-person local firm that bid only because previews were paid; urgency rules written with caseworkers, a second read on anything about money, housing or children","note":"five-person local firm, bid because previews were paid"},{"id":"C","name":"Tamsett Data","price":48000,"H":[59,38,22,26,11],"P":[22,9,5,5,2],"qH":6.2,"qP":6.6,"bias":2.2,"cost":[0.01,0.02,0.04,0.02,0.02],"hrs":40,"style":"Keyword rules and a small classifier: cheap and fast, blind to handwriting and quiet signals","note":"keyword rules and a small classifier"},{"id":"D","name":"Orvanne Analytics","price":150000,"H":[58,42,35,30,16],"P":[22,10,7,6,3],"qH":9,"qP":9,"bias":1,"cost":[0.38,0.48,0.62,0.5,0.55],"hrs":60,"style":"A frontier model reads every letter three times and votes: accurate, and expensive to run","note":"a frontier model reads every letter three times"},{"id":"E","name":"Ledgerwick Co-op","price":180000,"H":[60,43,31,29,15],"P":[22,10,6,6,3],"qH":7.8,"qP":7.9,"bias":0.7,"compiled":true,"cost":[0.002,0.06,0.14,0.05,0.09],"hrs":64,"style":"Compile-once: the model wrote the routing rules as code; a model reads only handwriting, other languages and unclear letters","note":"compile-once: routing rules written as code"}]}</script>
+  <div class="head">
+    <div class="eyebrow">The exam</div>
+    <h2 id="ex-h">Velmora Public Services' citizen-letter triage</h2>
+    <p>Read each incoming letter or email from a citizen and route it. Is it routine, or does it need a caseworker today: a benefit stopped, an eviction date, a safeguarding worry? Every bidder got the same 50 masked letters and the same 72 hours. The tender team keeps 200 more letters that no bidder has seen, and the urgent ones are hidden in the hardest places.</p>
+  </div>
+
+  <div class="ex-card-row">
+    <div class="ex-mini">
+      <h3>The hidden set: 200 letters</h3>
+      <div class="scroll-x"><table class="ex-types">
+        <thead><tr><th>Case type</th><th class="n">Hidden</th><th class="n">Public</th><th class="n hide-sm">Real mix</th></tr></thead>
+        <tbody>
+          <tr><td><b>Routine request</b><br><span class="muted">address changes, forms, payment dates</span></td><td class="n">60</td><td class="n">22</td><td class="n hide-sm">70%</td></tr>
+          <tr><td><b>Urgent hardship</b><br><span class="muted">benefit stopped, eviction, cut-off</span></td><td class="n">45</td><td class="n">10</td><td class="n hide-sm">10%</td></tr>
+          <tr><td><b>Handwritten or other language</b><br><span class="muted">scanned handwriting, other languages</span></td><td class="n">40</td><td class="n">8</td><td class="n hide-sm">10%</td></tr>
+          <tr><td><b>Complaint with a request</b><br><span class="muted">the real request buried in a complaint</span></td><td class="n">35</td><td class="n">6</td><td class="n hide-sm">7%</td></tr>
+          <tr><td><b>Hidden or gamed urgency</b><br><span class="muted">quiet safeguarding signals, fake URGENT</span></td><td class="n">20</td><td class="n">4</td><td class="n hide-sm">3%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ex-fine">The hidden set is heavy on hard cases on purpose. Year-one cost uses each bidder's error rate by case type, applied to the real mix of letters.</p>
+    </div>
+    <div class="ex-mini">
+      <h3>Gates and bidders</h3>
+      <ul class="ex-gatelist">
+        <li><b>Accuracy</b> at least 75% on the exam</li>
+        <li><b>Metered run cost</b> at most $300 per 1,000 letters, measured in the sandbox, not quoted</li>
+        <li><b>Finished</b> inside the 72-hour time box</li>
+      </ul>
+      <ul class="ex-bidders">
+        <li><b>A</b> Castlemont Integrated <span class="muted">large integrator, preview tuned on the sample</span></li>
+        <li><b>B</b> Pellow &amp; Rook <span class="muted">five-person local firm, bid because previews were paid</span></li>
+        <li><b>C</b> Tamsett Data <span class="muted">keyword rules and a small classifier</span></li>
+        <li><b>D</b> Orvanne Analytics <span class="muted">a frontier model reads every letter three times</span></li>
+        <li><b>E</b> Ledgerwick Co-op <span class="muted">compile-once: routing rules written as code</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex-bar" role="group" aria-label="Explorer controls">
+    <div class="ex-btns">
+      <button type="button" class="ex-btn primary" data-act="play">Play</button>
+      <button type="button" class="ex-btn" data-act="reset">Reset</button>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-rank-l">Ranking</span>
+      <div class="ex-seg" data-ctl="rank" role="group" aria-labelledby="ex-rank-l">
+        <button type="button" data-v="proof" aria-pressed="true">Proof first</button>
+        <button type="button" data-v="price" aria-pressed="false">Price first</button>
+      </div>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-hid-l">Hidden tests</span>
+      <div class="ex-seg" data-ctl="hidden" role="group" aria-labelledby="ex-hid-l">
+        <button type="button" data-v="on" aria-pressed="true">On</button>
+        <button type="button" data-v="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="ex-fig">
+    <div class="ex-canvas"><canvas role="img" aria-label="Five bidders' previews being marked by the buyer's harness, one lane each. Each lane is an answer sheet of exam cases grouped by case type, filling with green marks for right answers and red marks for wrong ones, with live accuracy, quality and metered run cost, and a sealed price that opens only when the scores lock. The scoreboard and tables below carry the same information as text."></canvas></div>
+    <figcaption>
+      <div class="legend ex-legend">
+        <span><i class="k-ai"></i>AI: each bidder's agent-built preview</span>
+        <span><i class="k-ok"></i>The buyer's harness, right answers, gates passed</span>
+        <span><i class="k-bad"></i>Wrong answer, gate missed</span>
+        <span><i class="k-sys"></i>Procurement systems you already run</span>
+      </div>
+      <p class="ex-cap" id="ex-cap"></p>
+    </figcaption>
+  </figure>
+  <p class="ex-take" id="ex-take" aria-live="polite"></p>
+
+  <div class="ex-split">
+    <div class="ex-panel" data-frozen>
+      <div class="ex-panel-h">
+        <h3>Problem card and weights</h3>
+        <span class="ex-lock" id="ex-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg><span class="lbl">Open: set these before the bids arrive</span></span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-miss">Cost of a missed problem <output data-out="miss"></output></label>
+        <input id="ex-miss" type="range" min="250" max="10000" step="250" value="1500" data-ctl="miss">
+        <span class="ex-hint">An urgent letter in the slow queue: a family without rent money, an eviction that goes ahead, a person nobody calls back. A false flag costs $12 of a caseworker's time.</span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-vol">Letters a year <output data-out="vol"></output></label>
+        <input id="ex-vol" type="range" min="0" max="5" step="1" value="2" data-ctl="vol">
+      </div>
+      <h4 class="ex-wh">Weights</h4>
+      <div class="ex-ctl"><label for="ex-w-acc">Accuracy on the exam <output data-out="w-acc"></output></label><input id="ex-w-acc" type="range" min="0" max="50" step="5" value="25" data-ctl="w-acc"></div>
+      <div class="ex-ctl"><label for="ex-w-qual">Quality rubric <output data-out="w-qual"></output></label><input id="ex-w-qual" type="range" min="0" max="50" step="5" value="10" data-ctl="w-qual"></div>
+      <div class="ex-ctl"><label for="ex-w-run">Metered run cost <output data-out="w-run"></output></label><input id="ex-w-run" type="range" min="0" max="50" step="5" value="5" data-ctl="w-run"></div>
+      <div class="ex-ctl"><label for="ex-w-wrong">Cost of wrong answers <output data-out="w-wrong"></output></label><input id="ex-w-wrong" type="range" min="0" max="50" step="5" value="40" data-ctl="w-wrong"></div>
+      <div class="ex-ctl"><label for="ex-w-price">Price <output data-out="w-price"></output></label><input id="ex-w-price" type="range" min="0" max="50" step="5" value="20" data-ctl="w-price"></div>
+      <p class="ex-fine">Rule 1: the exam comes before the bids. Once you press Play these lock, the way they would once bids open. Reset reopens the tender.</p>
+    </div>
+    <div class="ex-panel">
+      <div class="ex-panel-h"><h3>Year-one cost</h3></div>
+      <p class="ex-formula"><b>price</b> + <span class="r">run cost × letters</span> + <span class="w">wrong answers × their cost</span></p>
+      <div class="ex-years" id="ex-year"></div>
+      <div class="legend ex-legend ex-ylegend"><span><i class="k-price"></i>Price</span><span><i class="k-ai"></i>Metered run cost</span><span><i class="k-bad"></i>Wrong answers</span></div>
+      <p class="ex-fine" id="ex-year-note"></p>
+    </div>
+  </div>
+
+  <h3 class="ex-th" id="ex-board-h">Scoreboard</h3>
+  <div class="scroll-x"><table class="ex-board" id="ex-board" aria-labelledby="ex-board-h">
+    <thead><tr><th class="n">Rank</th><th>Bidder</th><th class="n"><span class="hide-sm">Accuracy</span><span class="show-sm">Acc.</span></th><th class="n hide-sm">Quality</th><th class="n hide-sm">Run cost / 1,000</th><th class="n hide-sm">Misses / false flags<br><span class="ex-thsub">per 1,000 real letters</span></th><th class="hide-sm">Gates</th><th class="n">Score</th><th class="n">Price</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Score is out of 100, weighted on scales fixed before the bids: accuracy from 0 at the 75% gate to 100 at 100%, quality ×10, run cost from 100 at $0 to 0 at $400 per 1,000, wrong answers from 100 at none to 0 at 40 misses and 150 false flags per 1,000 letters, price from 100 at $0 to 0 at $400k. Under proof first, a bidder that misses any gate is out, whatever its score.</p>
+
+  <h3 class="ex-th" id="ex-fail-h">Where each preview fails</h3>
+  <div class="scroll-x"><table class="ex-fail" id="ex-fail" aria-labelledby="ex-fail-h">
+    <thead><tr><th>Bidder</th><th class="n"><span class="hide-sm">Routine</span><span class="show-sm">Rout</span></th><th class="n"><span class="hide-sm">Hardship</span><span class="show-sm">Hard</span></th><th class="n"><span class="hide-sm">Handwritten</span><span class="show-sm">Hand</span></th><th class="n"><span class="hide-sm">Complaint</span><span class="show-sm">Cmpl</span></th><th class="n"><span class="hide-sm">Ambiguous</span><span class="show-sm">Ambig</span></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Wrong answers out of the cases marked so far, by case type. Darker red means a bigger share wrong.</p>
+
+  <h3 class="ex-th" id="ex-runs-h">Your runs</h3>
+  <div class="scroll-x"><table class="ex-runs" id="ex-runs" aria-labelledby="ex-runs-h">
+    <thead><tr><th class="n">Run</th><th>Ranking</th><th><span class="hide-sm">Hidden tests</span><span class="show-sm">Hidden</span></th><th class="n hide-sm">Weights A / Q / R / W / P</th><th class="n hide-sm">Miss cost</th><th class="n hide-sm">Letters a year</th><th>Winner</th><th class="n"><span class="hide-sm">Winner&#8217;s real year one</span><span class="show-sm">Real year one</span></th><th class="n hide-sm">Cheapest bid's real year one</th></tr></thead>
+    <tbody><tr class="empty"><td colspan="9" class="muted">Each finished run adds a row. "Real" means measured on the hidden set, whatever the run showed.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="block" aria-labelledby="board-h">
+  <div class="head"><div class="eyebrow">What the scoreboard says</div><h2 id="board-h">The polished bid fell over where it mattered</h2><p>The default run, with the weights as published. <span class="illus">Every number illustrative</span></p></div>
+  <div class="prose">
+    <p><b>Pellow &amp; Rook wins, clearly.</b> 91% on the hidden set, a score of about 81 out of 100, and it missed only 2 of the 80 urgent letters, both in the hardest group. It leans toward escalating when it's unsure, so it raises more false flags than anyone, about 70 per 1,000 real letters. That's caseworker time. It's the right side to err on. Its year one comes to about $549k: the $96k bid, $8k of metered run cost, and $445k of wrong answers.</p>
+    <p><b>Ledgerwick Co-op comes second</b>, at about 69. Its routing rules run as code, so the meter read $61 per 1,000 exam letters, against $115 for the winner. That's <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> showing up in the run cost. It missed 4 urgent letters to the winner's 2, and two of them were hardship letters. In this tender, misses are what the weights punish.</p>
+    <p><b>Castlemont Integrated is out.</b> It got all 50 public letters right. On the hidden set it scored 68.5%, under the 75% gate. It caught 35 of the 80 urgent letters. It missed 14 hardship letters and every one of the 10 quiet safeguarding letters. Applied to a year of real post, that's about 7,900 urgent letters in the slow queue.</p>
+    <p><b>Orvanne Analytics is out too</b>, and it's the one that stings. Its preview was accurate, 90.5%, with the best quality score in the field. But the meter read $497 per 1,000 exam letters against a published gate of $300. Its team argued the gate was too tight. Maybe it was. But it was published before the bids, it was the same for everyone, and loosening it for one bidder after the scores are in is exactly what equal treatment forbids.</p>
+  </div>
+  <div class="grid g2" style="margin:22px 0">
+    <article class="card panel bad"><span class="sym" aria-hidden="true">&#10007;</span><h3>Price first</h3><p>Tamsett Data's $48k bid goes to the top. It passed every gate at 78%, so nothing on paper stops it. But it misses about 43 urgent letters in every 1,000. Over a year that's around 4,300 people waiting, and a real year one near <b>$6.5M</b>.</p></article>
+    <article class="card panel good"><span class="sym" aria-hidden="true">&#10003;</span><h3>Proof first</h3><p>Pellow &amp; Rook's $96k bid wins on the evidence. It misses about 240 urgent letters a year instead of 4,300. Its real year one is about <b>$549k</b>, less than a tenth of the cheapest bid's.</p></article>
+  </div>
+  <div class="prose">
+    <p><b>Now turn hidden tests off.</b> Scored only on the 50 letters everyone had seen, Castlemont scores 100% and edges into first place, just ahead of Pellow &amp; Rook. That's the run a 120-page proposal is written for. The hidden set is the only thing in this tender that the bid team couldn't polish.</p>
+    <p class="pull">The cheapest bid passed every gate. <em>Passing isn't the same as catching the letters that matter.</em></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="award-h">
+  <div class="head"><div class="eyebrow">The award and after</div><h2 id="award-h">An answer for the auditor, and for the bidders who lost</h2></div>
+  <div class="prose">
+    <p>In a public tender, "why this vendor?" gets asked twice. Once by the auditor, and once, often with a lawyer, by the bidders who lost. The <a href="../../spec/#award-record">award record</a> answers both from the same file.</p>
+  </div>
+  <div class="scroll-x" style="margin:16px 0 22px">
+    <table class="fields">
+      <thead><tr><th>The question</th><th>Where the answer is</th></tr></thead>
+      <tbody>
+        <tr><td><b>Were the rules set before the bids?</b></td><td>The exam's freeze time, earlier than the date bids opened, and the weights as published with the tender notice.</td></tr>
+        <tr><td><b>Did everyone sit the same exam?</b></td><td>One hidden-set fingerprint on every scorecard. The same masked letters, sandbox image and 72-hour box for all five.</td></tr>
+        <tr><td><b>Why did we lose?</b></td><td>Each losing bidder gets its own scores by case type beside the winner's, which gate it missed and by how much. It doesn't get the hidden letters, and neither does the winner.</td></tr>
+        <tr><td><b>Was the price read last?</b></td><td>The time the scores were locked, earlier than the time the price envelopes were opened.</td></tr>
+        <tr><td><b>Can anyone replay it?</b></td><td>Every mark on the scoreboard is kept with the preview version that produced it, so an auditor can re-run the scoring a year later and get the same result.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Then the normal contract, purchase order and vendor onboarding. None of that changes. What follows the signature is where Pay on Proof comes in. A share of the fee, 30% in this illustrative contract, waits for a <a href="https://muthu4all.github.io/agent-motifs/shadow-run/">Shadow Run</a>: 60 days of Pellow &amp; Rook's agent routing live letters beside the mailroom, with nothing acted on, and its calls compared with the caseworkers'. If the live misses match the exam, the money is released. Every new model, prompt or rule version re-sits the exam on a refreshed hidden set before it touches a real letter.</p>
+    <p>And the award isn't trust. In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> terms, the agent starts at L0 Shadow and moves to L1 Draft only on evidence: it proposes a route and a speed, and a caseworker confirms every urgent call. One rule stays fixed whatever level it reaches. The agent may raise a letter to urgent on its own. It may never lower one. Downgrading a letter always takes a person.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="hard-h">
+  <div class="head"><div class="eyebrow">Hard parts</div><h2 id="hard-h">What could go wrong in a public tender</h2></div>
+  <ul class="hard">
+    <li><b>Masking letters from people in crisis</b>These letters carry health details, children's names and debts. Handwriting can't be masked by find and replace, and hand-copied letters lose some of what made the originals hard. The masked set has to be checked against real post for realism, and the data protection officer has to sign off before a single letter goes into the sandbox.</li>
+    <li><b>"Urgent" is a judgment, and people disagree</b>Two experienced caseworkers won't label every letter the same way. Each hidden letter should be labeled by two people and the safeguarding lead, with disagreements recorded. Where they can't agree, either answer can count as acceptable rather than one bidder being marked wrong on a coin toss.</li>
+    <li><b>The exam reflects who writes, not who doesn't</b>If minority-language letters are rare in the sample, a bidder can ignore them and still pass. Report results by language and by channel, not only the total, and set a floor for each if the law or the agency's own standards require it.</li>
+    <li><b>Paid previews need a legal basis</b>Paying shortlisted bidders and running a preview stage has to fit the procedures a public body is allowed to use. Many procurement regimes have competitive stages that might fit; which one, and how, is a question for the agency's lawyers. I'm not offering legal advice here.</li>
+    <li><b>A hidden set is hard to challenge</b>A losing bidder can't see the letters it failed, and that can feel like a closed door. An independent observer at the scoring run, a separate set of example failures it can see, and a replayable scoring record help. Refusing to explain doesn't.</li>
+    <li><b>Can a five-person firm support a national service?</b>Fair question. Ask for a support plan, code in escrow and a named backup. The exam helps here too: it becomes the regression suite, so if the agency ever has to switch vendors, the next one sits the same test.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="law-h">
+  <div class="head"><div class="eyebrow">Not only my idea</div><h2 id="law-h">Where public guidance already points</h2></div>
+  <div class="prose">
+    <p>Velmora is fictional. The principles it follows aren't. The US Office of Management and Budget's memo <a href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf" target="_blank" rel="noopener">M-25-22</a>, Section 4(d), says: "When evaluating proposals agencies must, to the greatest extent practicable, test proposed solutions to understand the capabilities and limitations of any offered AI system or service." The European Union's public procurement directive, <a href="https://eur-lex.europa.eu/eli/dir/2014/24/oj" target="_blank" rel="noopener">Directive 2014/24/EU</a>, Article 18(1), says: "Contracting authorities shall treat economic operators equally and without discrimination and shall act in a transparent and proportionate manner." And the Open Contracting Partnership's <a href="https://buyingai.open-contracting.org/chapter/11-planning-and-procurement-strategy-tips" target="_blank" rel="noopener">Buying AI guide</a> asks: "How might we safely test our assumptions, approach, and AI tool options before launching the formal procurement process?"</p>
+    <p>A published exam, the same masked letters for everyone, a hidden set and a replayable award record are one concrete way to do all three at once.</p>
+    <p class="small muted">Quotes checked against the sources on 7 December 2026.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="fit-h">
+  <div class="head"><div class="eyebrow">Where this fits</div><h2 id="fit-h">Go deeper</h2></div>
+  <div class="grid g3 fit">
+    <a class="card" href="../../architecture/"><h3>The architecture</h3><p>Seven parts and five rules, including Paid Previews and the award record this tender leans on.</p><span class="go">Read the architecture &#8594;</span></a>
+    <a class="card" href="../../spec/"><h3>The spec</h3><p>The problem card, exam, scorecard and award record as JSON Schemas. The award record is what a losing bidder reads.</p><span class="go">Open the spec &#8594;</span></a>
+    <a class="card" href="../../explore/"><h3>The Kestova exam</h3><p>The same method on a customs-document check, where the cheapest bid misses the gate outright.</p><span class="go">Open the explorer &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proven-autonomy/"><h3>Proven Autonomy</h3><p>Why the winner starts at L0 Shadow, and why it can raise a letter to urgent alone but never lower one.</p><span class="go">See Proven Autonomy &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/shadow-run/"><h3>Shadow Run</h3><p>Sixty days beside the mailroom before the agent's routing decides anything, with part of the fee waiting on it.</p><span class="go">Agent Motif M8 &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/replayable-receipt/"><h3>Replayable Receipt</h3><p>Every mark on the scoreboard kept so an auditor, or a losing bidder's lawyer, can replay it a year later.</p><span class="go">Agent Motif M9 &#8594;</span></a>
+  </div>
+  <p style="margin-top:26px">If you run a public tender for AI next year, would you rather defend the 120-page proposal or the 200 hidden letters?</p>
+  <nav class="grid g3 fit walk-nav" aria-label="More walkthroughs"><a class="card" href="../../industries/kestova/"><div class="eyebrow">Previous walkthrough</div><h3>Kestova Group</h3><p>Customs-document check</p></a><a class="card" href="../../industries/"><div class="eyebrow">All industries</div><h3>Five buyers, five exams</h3><p>Back to the index</p></a><a class="card" href="../../industries/corvalle/"><div class="eyebrow">Next walkthrough</div><h3>Corvalle Bank</h3><p>KYC document extraction</p></a></nav>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want this architecture implemented in your organization?</strong> I help teams take it from spec to production.</p><a class="btn primary" href="https://muthu4all.github.io/#work-with-me">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Proof Before Price is an open architecture by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proof-before-price" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or refer to this architecture, please cite it as below."
+title: "Proof Before Price: an architecture for buying AI solutions on proof"
+version: "0.1"
+date-released: 2026-12-07
+authors:
+  - family-names: Subramanian
+    given-names: Muthukumar
+url: "https://muthu4all.github.io/proof-before-price/"
+repository-code: "https://github.com/muthu4all/proof-before-price"
+license: CC-BY-4.0
+keywords:
+  - AI agents
+  - agentic AI
+  - AI procurement
+  - AI evaluation
+  - hidden test set
+  - public procurement

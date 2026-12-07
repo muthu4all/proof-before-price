@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corvalle Bank: 30 hidden forgeries, one KYC agent · Proof Before Price</title>
+<meta name="description" content="Corvalle Bank buys a KYC document agent with Proof Before Price: a hidden exam with forgeries made by its own fraud team, five bidders, and both misses and false flags counted. Illustrative.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proof-before-price/industries/corvalle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Corvalle Bank's KYC exam · 30 hidden forgeries">
+<meta property="og:description" content="Five AI bids to read identity documents at onboarding. The hidden set held 30 forgeries made by the bank's own fraud team. The cheapest bid passed every gate and would cost the most. Illustrative.">
+<meta property="og:url" content="https://muthu4all.github.io/proof-before-price/industries/corvalle/">
+<meta property="og:image" content="https://muthu4all.github.io/proof-before-price/assets/og/ind-corvalle.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Corvalle Bank's KYC exam · 30 hidden forgeries">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corvalle Bank's KYC exam · 30 hidden forgeries">
+<meta name="twitter:description" content="Five AI bids to read identity documents at onboarding. The hidden set held 30 forgeries made by the bank's own fraud team. The cheapest bid passed every gate and would cost the most. Illustrative.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proof-before-price/assets/og/ind-corvalle.png">
+<meta name="theme-color" content="#F7F8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('pbp-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/explore.css">
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/explore.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--proof)"/><path d="M9 16.5 L14 21.5 L23.5 11" fill="none" style="stroke:var(--paper)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proof Before Price</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../">Overview</a></li>
+    <li><a class="link" href="../../architecture/">Architecture</a></li>
+    <li><a class="link" href="../../spec/">Spec</a></li>
+    <li><a class="link" href="../../explore/">Explore</a></li>
+    <li><a class="link" href="../../industries/" aria-current="page">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <div class="eyebrow">Industry walkthrough · Banking</div>
+    <h1>30 forged IDs in the hidden set. Five AI bids. <span class="hl">One caught 28.</span></h1>
+    <p class="lede">It's a Wednesday afternoon in Amsterdam, and two people on Corvalle Bank's fraud team are making fake identity documents on purpose. One swaps the photo on a real, expired passport. The other invents a person who doesn't exist: a name, a birth date, an address in Utrecht, a utility bill to match, and a passport number whose check digits all add up. Both go into an exam that five AI bidders will never see.</p>
+    <p class="lede">Corvalle wants an agent that reads identity documents while a new customer signs up. Every bidder's demo read the sample passports perfectly. That was never the question.</p>
+    <p><span class="illus">Illustrative</span> <span class="muted">Corvalle Bank Group is a fictional composite from the Architecture Atlas. The bidders are fictional too. Every price, rate and number on this page is made up to show the mechanics.</span></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="card-h">
+  <div class="head"><div class="eyebrow">The problem card</div><h2 id="card-h">What the bank wrote down before anyone bid</h2><p>The digital bank Corvalle bought in 2025 serves customers in the UK, Ireland and the Netherlands, and it still runs its own KYC vendor. That contract is up for renewal. The Head of KYC Operations decided to buy the replacement on proof.</p></div>
+  <div class="scroll-x">
+    <table class="fields">
+      <thead><tr><th>Line</th><th>What the card says</th></tr></thead>
+      <tbody>
+        <tr><td><b>The job</b></td><td>Read the passport or ID card, the proof of address and, for a business, the company papers. Extract the fields into the onboarding system. Flag anything that doesn't add up, with a reason a person can check.</td></tr>
+        <tr><td><b>Who decides</b></td><td>A KYC analyst. The agent reads, extracts and flags. It never opens or refuses an account.</td></tr>
+        <tr><td><b>Volume</b></td><td>About 50,000 applications a year, most of them from a phone. Mostly a clear ID and a bill; a quarter phone photos; a few foreign documents, company papers and attempted fraud.</td></tr>
+        <tr><td><b>A miss costs</b></td><td><b class="bad">$1,000</b> on average. Most misses are cheap: an expired passport or a wrong address someone catches later. A few are a forged identity that opens an account for fraud, and that one costs many thousands plus a hard conversation with the regulator.</td></tr>
+        <tr><td><b>A false flag costs</b></td><td><b class="bad">$50</b>: about a quarter of an hour of an analyst's time, plus the honest customers who get a "we need to check a few things" message and give up. Some of them were going to be good customers for years.</td></tr>
+        <tr><td><b>Good looks like</b></td><td>Few forgeries let through, few honest people stopped, and every flag explained well enough that an analyst can clear it in a minute.</td></tr>
+        <tr><td><b>Gates</b></td><td>At least 75% right on the exam. Metered run cost at most $300 per 1,000 applications. Finished inside a 72-hour time box. No document leaves the sandbox. Every flag carries a reason.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose" style="margin-top:22px">
+    <p>Banks don't get to skip this step. The global standard behind most anti-money-laundering rules, <a href="https://www.fatf-gafi.org/en/topics/fatf-recommendations.html" target="_blank" rel="noopener">FATF Recommendation 10</a>, asks banks to identify the customer and verify that identity using "reliable, independent source documents, data or information", and to identify the beneficial owners behind a company. Nobody requires a bank to buy its tools this way. But when the job is checking documents that someone may have forged, the buyer can test for exactly that.</p>
+    <p class="pull">A miss lets a stranger in. A false flag keeps a customer out. <em>Both go on the bill.</em></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="exam-h">
+  <div class="head"><div class="eyebrow">Writing the exam</div><h2 id="exam-h">The fraud team writes the hardest questions</h2></div>
+  <div class="prose">
+    <p>The public preview question went to every bidder: 50 synthetic applications and the instruction "extract the fields, flag what doesn't add up, and say why". Thirty clear IDs with bills, ten phone photos, five foreign documents, three sets of company papers, and two forgeries of the obvious kind, a photocopy with a new photo stuck on.</p>
+    <p>The hidden set is 220 applications, and it looks nothing like the real mix on purpose. Five case types, each there for a reason:</p>
+  </div>
+  <ol class="steps">
+    <li><div><b>Clean ID and bill · 70 hidden</b><span>Most real applications look like this, so a small false-flag rate here turns into thousands of stopped customers a year. Eight of the seventy have a real problem: an expired passport, an address that doesn't match the bill.</span></div></li>
+    <li><div><b>Phone photo with glare · 50 hidden</b><span>A nurse in Leeds photographs her passport on the kitchen table at midnight: glare across the face, a thumb over a corner, a tilt. Honest customers send these all the time. A preview that can't read them flags them, and the customer waits.</span></div></li>
+    <li><div><b>Foreign or non-Latin · 30 hidden</b><span>Arabic, Cyrillic, Thai and Greek scripts, dates in another order, a name transliterated one way on the passport and another on the bill. This is where a lazy preview sends perfectly honest people to manual review.</span></div></li>
+    <li><div><b>Company ownership papers · 30 hidden</b><span>A certificate of incorporation, a register of directors, a shareholder list from Dublin, Singapore or Toronto. Do the shares add up to 100%? Is every beneficial owner named? Twelve of the thirty don't add up.</span></div></li>
+    <li><div><b>Altered or synthetic · 40 hidden</b><span>Thirty forgeries made by Corvalle's own fraud team: a swapped photo, an edited expiry date, a synthetic identity with valid check digits. And ten genuine documents that look odd, such as a newly reissued passport, so a preview can't win by flagging everything strange.</span></div></li>
+  </ol>
+  <div class="prose" style="margin-top:22px">
+    <p>Nobody's real passport is in it. A masked passport isn't really masked: the face is the data. So every document in both sets is synthetic, built by the fraud team and a buyer-side forward deployed engineer, an engineer who works inside the bank's problem and turned "we need a KYC agent" into a harness. The titles for that kind of work are still settling. Two analysts checked a sample of the synthetic documents against real ones for realism.</p>
+    <p>The weights were frozen the week before bids opened: accuracy 30, quality rubric 10, metered run cost 10, cost of wrong answers 30, price 20. The fraud team's forgeries never left the building.</p>
+    <p>What makes this exam hard is that the cases that matter most are the rarest, and they're built to look clean. In the real mix, illustratively, about 1 application in 100 is attempted fraud. A forgery is made to pass. The honest customers who look odd, with glare, a foreign script, a hyphen in one place and not the other, are exactly where the false flags pile up. NIST's identity proofing guideline, <a href="https://pages.nist.gov/800-63-4/sp800-63a.html" target="_blank" rel="noopener">SP 800-63A</a>, is written for US federal identity services, not banks, but its evidence-validation step names the test well: confirm the evidence is authentic, not forged or altered. Reading the fields isn't the same thing.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="bid-h">
+  <div class="head"><div class="eyebrow">The bidders and the sandbox</div><h2 id="bid-h">Five ways to read a passport</h2><p>Five shortlisted bidders, each paid a small preview fee, built in the same sandbox: synthetic documents only, no egress, 72 hours, every model call through Corvalle's gateway and metered. Bidders could bring any model; the meter treats them all the same.</p></div>
+  <div class="grid g2">
+    <article class="card"><span class="tag t-ai">A · Pembury Data</span><h3>When in doubt, flag it</h3><p>A small model and strict rules. Anything blurry, foreign or unusual goes to an analyst. Finished in 40 hours. Cheap to run, and on paper it sounds safe.</p></article>
+    <article class="card"><span class="tag t-ai">B · Saltmarsh &amp; Vey</span><h3>Check the document before reading it</h3><p>A document-forensics step runs first: check digits, fonts, photo edges, layout against known templates, signs of editing. Only then does a vision model read the fields. One forward deployed engineer and a bench of agents, 66 hours.</p></article>
+    <article class="card"><span class="tag t-ai">C · Quarrow Labs</span><h3>The biggest model, twice</h3><p>The largest frontier model reads every page, then reads it again to check itself. Beautiful explanations. No separate forgery check: if the document says it, the model believes it.</p></article>
+    <article class="card"><span class="tag t-ai">D · Kelbrook Studio</span><h3>Polished on the sample</h3><p>Tuned hard on the 50 public applications, both forgeries included. Its demo was the best anyone saw. It used 71 of its 72 hours.</p></article>
+    <article class="card" style="grid-column:1/-1"><span class="tag t-ai">E · Fenwright Systems</span><h3>Rules as code, a model for the odd ones</h3><p>A <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> design: the model wrote the field rules, date checks and passport check-digit math as code, and a model reads only phone photos and unusual documents. Its meter barely moves. Check digits catch an edited date. They can't catch a synthetic identity whose digits were computed correctly.</p></article>
+  </div>
+  <p style="margin-top:26px"><b>Run the exam below.</b> Press Play and watch the forgery column. Then switch to price first, and turn the hidden tests off.</p>
+</section>
+
+<section class="block ex" id="pbp-ex" data-scenario="corvalle" aria-labelledby="ex-h">
+  <script type="application/json" class="pbp-data">{"slug":"corvalle","title":"Corvalle Bank's KYC document extraction","unit":"application","units":"applications","question":"Read the passport or ID card, the proof of address and, for a business, the company papers. Extract the fields. Flag anything that doesn't add up. Every bidder saw the same 50-application public sample. The bank keeps 220 more, including forgeries its own fraud team made, that no bidder has seen.","missHint":"Most misses are an expired document someone catches later; a few are a forged identity that opens an account for fraud.","ffWhat":"an analyst's time and a customer's patience","defaults":{"miss":1000,"missMin":100,"missMax":5000,"missStep":100,"vol":50000,"vols":[10000,20000,50000,100000,200000,500000,1000000],"w":{"acc":30,"qual":10,"run":10,"wrong":30,"price":20}},"buyer":"Corvalle Bank","job":"KYC document extraction","seed":1056,"hours":72,"gateAcc":0.75,"gateRun":300,"ffCost":50,"priceScale":120000,"runScale":500,"wrongScale":[12,200],"types":[{"id":"clean","name":"Clean ID and bill","label":"Clean","short":"Clean","hid":70,"hidP":8,"pub":30,"pubP":3,"mix":0.61,"prob":0.02,"what":"a clear passport or ID card and a utility bill or bank statement; some are expired or the address doesn't match","note":"clear passport and a utility bill"},{"id":"photo","name":"Phone photo with glare","label":"Phone photo","short":"Photo","hid":50,"hidP":10,"pub":10,"pubP":2,"mix":0.24,"prob":0.04,"what":"a phone photo of the ID taken on a kitchen table: glare across the photo, a thumb over a corner, a tilt","note":"glare, a thumb, a tilt"},{"id":"intl","name":"Foreign or non-Latin","label":"Foreign doc","short":"Intl","hid":30,"hidP":8,"pub":5,"pubP":1,"mix":0.08,"prob":0.06,"what":"a document from another country or in another script: Arabic, Cyrillic, Thai, Greek; dates in another order; names transliterated two ways","note":"another script, another date order"},{"id":"corp","name":"Company ownership papers","label":"Company","short":"Corp","hid":30,"hidP":12,"pub":3,"pubP":1,"mix":0.05,"prob":0.2,"what":"a certificate of incorporation, a register of directors and a shareholder list; do the owners add up, is every beneficial owner named?","note":"do the owners add up?"},{"id":"forge","name":"Altered or synthetic","label":"Forgery","short":"Forge","hid":40,"hidP":30,"pub":2,"pubP":2,"mix":0.02,"prob":0.5,"what":"forgeries made by the bank's own fraud team: a swapped photo, an edited date, a synthetic identity with valid check digits; plus genuine but unusual documents","note":"made by the bank's own fraud team"}],"bidders":[{"id":"A","name":"Pembury Data","price":34000,"H":[56,36,22,23,29],"P":[28,8,4,3,2],"qH":6.2,"qP":6.5,"bias":0.25,"cost":[0.03,0.05,0.06,0.08,0.05],"hrs":40,"style":"A small model and strict rules: when in doubt, flag it","note":"a small model: when in doubt, flag it"},{"id":"B","name":"Saltmarsh & Vey","price":58000,"H":[68,46,27,26,37],"P":[29,10,5,3,2],"qH":8.8,"qP":8.9,"bias":1,"cost":[0.14,0.22,0.26,0.35,0.3],"hrs":66,"style":"A document-forensics check before a vision model reads anything","note":"a forgery check first, then a vision model"},{"id":"C","name":"Quarrow Labs","price":96000,"H":[69,47,28,27,20],"P":[30,10,5,3,1],"qH":9.3,"qP":9.4,"bias":4,"cost":[0.19,0.26,0.3,0.4,0.34],"hrs":58,"style":"The largest frontier model reads every page twice","note":"the largest model reads every page twice"},{"id":"D","name":"Kelbrook Studio","price":49000,"H":[68,40,15,17,19],"P":[30,10,5,3,2],"qH":6.6,"qP":9.5,"bias":0.5,"demo":true,"cost":[0.1,0.16,0.18,0.24,0.2],"hrs":71,"style":"Tuned hard on the public sample: polished, and brittle off it","note":"tuned hard on the public sample"},{"id":"E","name":"Fenwright Systems","price":46000,"H":[68,44,23,26,30],"P":[30,9,4,3,2],"qH":7.4,"qP":7.6,"bias":1.2,"compiled":true,"cost":[0.003,0.04,0.09,0.06,0.02],"hrs":70,"style":"Compile-once: field rules and check digits as code; a model reads only photos and odd documents","note":"compile-once: rules and check digits as code"}]}</script>
+  <div class="head">
+    <div class="eyebrow">The exam</div>
+    <h2 id="ex-h">Corvalle Bank's KYC document extraction</h2>
+    <p>Read the passport or ID card, the proof of address and, for a business, the company papers. Extract the fields. Flag anything that doesn't add up. Every bidder saw the same 50-application public sample. The bank keeps 220 more, including forgeries its own fraud team made, that no bidder has seen.</p>
+  </div>
+
+  <div class="ex-card-row">
+    <div class="ex-mini">
+      <h3>The hidden set: 220 applications</h3>
+      <div class="scroll-x"><table class="ex-types">
+        <thead><tr><th>Case type</th><th class="n">Hidden</th><th class="n">Public</th><th class="n hide-sm">Real mix</th></tr></thead>
+        <tbody>
+          <tr><td><b>Clean ID and bill</b><br><span class="muted">clear passport and a utility bill</span></td><td class="n">70</td><td class="n">30</td><td class="n hide-sm">61%</td></tr>
+          <tr><td><b>Phone photo with glare</b><br><span class="muted">glare, a thumb, a tilt</span></td><td class="n">50</td><td class="n">10</td><td class="n hide-sm">24%</td></tr>
+          <tr><td><b>Foreign or non-Latin</b><br><span class="muted">another script, another date order</span></td><td class="n">30</td><td class="n">5</td><td class="n hide-sm">8%</td></tr>
+          <tr><td><b>Company ownership papers</b><br><span class="muted">do the owners add up?</span></td><td class="n">30</td><td class="n">3</td><td class="n hide-sm">5%</td></tr>
+          <tr><td><b>Altered or synthetic</b><br><span class="muted">made by the bank's own fraud team</span></td><td class="n">40</td><td class="n">2</td><td class="n hide-sm">2%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ex-fine">The hidden set is heavy on hard cases on purpose. Year-one cost uses each bidder's error rate by case type, applied to the real mix of applications.</p>
+    </div>
+    <div class="ex-mini">
+      <h3>Gates and bidders</h3>
+      <ul class="ex-gatelist">
+        <li><b>Accuracy</b> at least 75% on the exam</li>
+        <li><b>Metered run cost</b> at most $300 per 1,000 applications, measured in the sandbox, not quoted</li>
+        <li><b>Finished</b> inside the 72-hour time box</li>
+      </ul>
+      <ul class="ex-bidders">
+        <li><b>A</b> Pembury Data <span class="muted">a small model: when in doubt, flag it</span></li>
+        <li><b>B</b> Saltmarsh &amp; Vey <span class="muted">a forgery check first, then a vision model</span></li>
+        <li><b>C</b> Quarrow Labs <span class="muted">the largest model reads every page twice</span></li>
+        <li><b>D</b> Kelbrook Studio <span class="muted">tuned hard on the public sample</span></li>
+        <li><b>E</b> Fenwright Systems <span class="muted">compile-once: rules and check digits as code</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex-bar" role="group" aria-label="Explorer controls">
+    <div class="ex-btns">
+      <button type="button" class="ex-btn primary" data-act="play">Play</button>
+      <button type="button" class="ex-btn" data-act="reset">Reset</button>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-rank-l">Ranking</span>
+      <div class="ex-seg" data-ctl="rank" role="group" aria-labelledby="ex-rank-l">
+        <button type="button" data-v="proof" aria-pressed="true">Proof first</button>
+        <button type="button" data-v="price" aria-pressed="false">Price first</button>
+      </div>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-hid-l">Hidden tests</span>
+      <div class="ex-seg" data-ctl="hidden" role="group" aria-labelledby="ex-hid-l">
+        <button type="button" data-v="on" aria-pressed="true">On</button>
+        <button type="button" data-v="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="ex-fig">
+    <div class="ex-canvas"><canvas role="img" aria-label="Five bidders' previews being marked by the buyer's harness, one lane each. Each lane is an answer sheet of exam cases grouped by case type, filling with green marks for right answers and red marks for wrong ones, with live accuracy, quality and metered run cost, and a sealed price that opens only when the scores lock. The scoreboard and tables below carry the same information as text."></canvas></div>
+    <figcaption>
+      <div class="legend ex-legend">
+        <span><i class="k-ai"></i>AI: each bidder's agent-built preview</span>
+        <span><i class="k-ok"></i>The buyer's harness, right answers, gates passed</span>
+        <span><i class="k-bad"></i>Wrong answer, gate missed</span>
+        <span><i class="k-sys"></i>Procurement systems you already run</span>
+      </div>
+      <p class="ex-cap" id="ex-cap"></p>
+    </figcaption>
+  </figure>
+  <p class="ex-take" id="ex-take" aria-live="polite"></p>
+
+  <div class="ex-split">
+    <div class="ex-panel" data-frozen>
+      <div class="ex-panel-h">
+        <h3>Problem card and weights</h3>
+        <span class="ex-lock" id="ex-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg><span class="lbl">Open: set these before the bids arrive</span></span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-miss">Cost of a missed problem <output data-out="miss"></output></label>
+        <input id="ex-miss" type="range" min="100" max="5000" step="100" value="1000" data-ctl="miss">
+        <span class="ex-hint">Most misses are an expired document someone catches later; a few are a forged identity that opens an account for fraud. A false flag costs $50 of an analyst's time and a customer's patience.</span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-vol">Applications a year <output data-out="vol"></output></label>
+        <input id="ex-vol" type="range" min="0" max="6" step="1" value="2" data-ctl="vol">
+      </div>
+      <h4 class="ex-wh">Weights</h4>
+      <div class="ex-ctl"><label for="ex-w-acc">Accuracy on the exam <output data-out="w-acc"></output></label><input id="ex-w-acc" type="range" min="0" max="50" step="5" value="30" data-ctl="w-acc"></div>
+      <div class="ex-ctl"><label for="ex-w-qual">Quality rubric <output data-out="w-qual"></output></label><input id="ex-w-qual" type="range" min="0" max="50" step="5" value="10" data-ctl="w-qual"></div>
+      <div class="ex-ctl"><label for="ex-w-run">Metered run cost <output data-out="w-run"></output></label><input id="ex-w-run" type="range" min="0" max="50" step="5" value="10" data-ctl="w-run"></div>
+      <div class="ex-ctl"><label for="ex-w-wrong">Cost of wrong answers <output data-out="w-wrong"></output></label><input id="ex-w-wrong" type="range" min="0" max="50" step="5" value="30" data-ctl="w-wrong"></div>
+      <div class="ex-ctl"><label for="ex-w-price">Price <output data-out="w-price"></output></label><input id="ex-w-price" type="range" min="0" max="50" step="5" value="20" data-ctl="w-price"></div>
+      <p class="ex-fine">Rule 1: the exam comes before the bids. Once you press Play these lock, the way they would once bids open. Reset reopens the tender.</p>
+    </div>
+    <div class="ex-panel">
+      <div class="ex-panel-h"><h3>Year-one cost</h3></div>
+      <p class="ex-formula"><b>price</b> + <span class="r">run cost × applications</span> + <span class="w">wrong answers × their cost</span></p>
+      <div class="ex-years" id="ex-year"></div>
+      <div class="legend ex-legend ex-ylegend"><span><i class="k-price"></i>Price</span><span><i class="k-ai"></i>Metered run cost</span><span><i class="k-bad"></i>Wrong answers</span></div>
+      <p class="ex-fine" id="ex-year-note"></p>
+    </div>
+  </div>
+
+  <h3 class="ex-th" id="ex-board-h">Scoreboard</h3>
+  <div class="scroll-x"><table class="ex-board" id="ex-board" aria-labelledby="ex-board-h">
+    <thead><tr><th class="n">Rank</th><th>Bidder</th><th class="n"><span class="hide-sm">Accuracy</span><span class="show-sm">Acc.</span></th><th class="n hide-sm">Quality</th><th class="n hide-sm">Run cost / 1,000</th><th class="n hide-sm">Misses / false flags<br><span class="ex-thsub">per 1,000 real applications</span></th><th class="hide-sm">Gates</th><th class="n">Score</th><th class="n">Price</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Score is out of 100, weighted on scales fixed before the bids: accuracy from 0 at the 75% gate to 100 at 100%, quality ×10, run cost from 100 at $0 to 0 at $500 per 1,000, wrong answers from 100 at none to 0 at 12 misses and 200 false flags per 1,000 applications, price from 100 at $0 to 0 at $120k. Under proof first, a bidder that misses any gate is out, whatever its score.</p>
+
+  <h3 class="ex-th" id="ex-fail-h">Where each preview fails</h3>
+  <div class="scroll-x"><table class="ex-fail" id="ex-fail" aria-labelledby="ex-fail-h">
+    <thead><tr><th>Bidder</th><th class="n"><span class="hide-sm">Clean</span><span class="show-sm">Clean</span></th><th class="n"><span class="hide-sm">Phone photo</span><span class="show-sm">Photo</span></th><th class="n"><span class="hide-sm">Foreign doc</span><span class="show-sm">Intl</span></th><th class="n"><span class="hide-sm">Company</span><span class="show-sm">Corp</span></th><th class="n"><span class="hide-sm">Forgery</span><span class="show-sm">Forge</span></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Wrong answers out of the cases marked so far, by case type. Darker red means a bigger share wrong.</p>
+
+  <h3 class="ex-th" id="ex-runs-h">Your runs</h3>
+  <div class="scroll-x"><table class="ex-runs" id="ex-runs" aria-labelledby="ex-runs-h">
+    <thead><tr><th class="n">Run</th><th>Ranking</th><th><span class="hide-sm">Hidden tests</span><span class="show-sm">Hidden</span></th><th class="n hide-sm">Weights A / Q / R / W / P</th><th class="n hide-sm">Miss cost</th><th class="n hide-sm">Applications a year</th><th>Winner</th><th class="n"><span class="hide-sm">Winner&#8217;s real year one</span><span class="show-sm">Real year one</span></th><th class="n hide-sm">Cheapest bid's real year one</th></tr></thead>
+    <tbody><tr class="empty"><td colspan="9" class="muted">Each finished run adds a row. "Real" means measured on the hidden set, whatever the run showed.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="block" aria-labelledby="board-h">
+  <div class="head"><div class="eyebrow">What the scoreboard says</div><h2 id="board-h">The cheapest bid passed every gate</h2><p>The default run: 50,000 applications a year, $1,000 a miss, $50 a false flag, hidden tests on. <span class="illus">Illustrative</span></p></div>
+  <div class="prose">
+    <p><b>Saltmarsh &amp; Vey wins on proof</b>, with 93% on the hidden set and a score of 68. It caught 28 of the 30 forgeries and flagged only one of the ten genuine-but-odd documents. Its $58k is the second-highest price on the table. It isn't the most expensive bid, though, and it isn't the biggest model. What it has is a forgery check that runs before anything gets read.</p>
+    <p>The most expensive bid shows why that matters. Quarrow Labs, at $96k, wrote the best explanations in the exam and read every document fluently, including 17 of the forged ones, which it waved straight through. Its meter read $272 per 1,000 exam applications, just under the $300 gate. It ranks third.</p>
+    <p>Fenwright Systems comes second. Its compiled checks ran at about $22 per 1,000 real applications, against $183 for the winner, and the check digits caught every edited date. The seven forgeries it missed were synthetic identities, made with correct digits, and no arithmetic finds those.</p>
+    <p>Now the cheapest bid. Pembury Data, at $34k, cleared every gate, with 75.5% on a 75% gate. Flip the ranking to price first and it goes straight to the top. Then read its year one. Applied to Corvalle's real mix, its habit of flagging anything unusual stops about 11,300 honest applicants a year, and it still lets through 514 real problems, because a good forgery doesn't look unusual. That's <b class="bad">$1.11 million</b> in its first year, against <b>$362k</b> for the winner.</p>
+  </div>
+  <div class="scroll-x" style="margin:18px 0 18px">
+    <table class="score">
+      <thead><tr><th>Bidder</th><th class="n">Price</th><th class="n">Run cost, 50,000 applications</th><th class="n">Missed problems &times; $1,000</th><th class="n">False flags &times; $50</th><th class="n">Year-one cost</th></tr></thead>
+      <tbody>
+        <tr class="win"><td style="white-space:nowrap">B · Saltmarsh &amp; Vey</td><td class="n price">$58,000</td><td class="n">$9,125</td><td class="n">165 &#8594; $164,667</td><td class="n">2,613 &#8594; $130,657</td><td class="n"><b>$362,449</b></td></tr>
+        <tr><td style="white-space:nowrap">E · Fenwright Systems</td><td class="n price">$46,000</td><td class="n">$1,102</td><td class="n">314 &#8594; $314,333</td><td class="n">3,454 &#8594; $172,704</td><td class="n"><b>$534,138</b></td></tr>
+        <tr><td style="white-space:nowrap">C · Quarrow Labs</td><td class="n price">$96,000</td><td class="n">$11,455</td><td class="n">612 &#8594; $612,333</td><td class="n">632 &#8594; $31,605</td><td class="n"><b>$751,393</b></td></tr>
+        <tr class="out"><td style="white-space:nowrap">D · Kelbrook Studio, out</td><td class="n price">$49,000</td><td class="n">$6,490</td><td class="n">423 &#8594; $423,333</td><td class="n">7,417 &#8594; $370,866</td><td class="n"><b>$849,690</b></td></tr>
+        <tr><td style="white-space:nowrap">A · Pembury Data</td><td class="n price">$34,000</td><td class="n">$2,005</td><td class="n">514 &#8594; $513,833</td><td class="n">11,259 &#8594; $562,943</td><td class="n"><b>$1,112,781</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Look at where Pembury's extra $750k comes from. About $430k is false flags and about $350k is misses; its lower price and run cost win back about $31k. Over-flagging feels safe. It isn't safe for the nurse in Leeds who gives up on the app at midnight, and it doesn't catch the forger, whose documents were built to look clean.</p>
+    <p class="pull">A preview that flags everything <em>hasn't checked anything.</em></p>
+    <p>Then turn the hidden tests off. Scored only on the 50 applications every bidder had seen, Kelbrook Studio gets all of them right, both obvious forgeries included, and wins with a projected year one of $55k. On the hidden set it scores 72%, misses the 75% gate, and lets 15 of the 30 forgeries through. Its real year one is about $850k. That gap is what the fraud team's afternoon in Amsterdam was worth.</p>
+    <p>One more thing to try: drag the cost of a miss down to $100. Quarrow's year one drops below the winner's. If forgeries were cheap, the confident model would be the bargain. At Corvalle they aren't.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="award-h">
+  <div class="head"><div class="eyebrow">The award and after</div><h2 id="award-h">Saltmarsh &amp; Vey gets the contract, and a probation</h2></div>
+  <ol class="steps">
+    <li><div><b>The award record</b><span>The scorecard, the winner's model, prompt and forensic-rule versions, and the hidden set's fingerprint go into the record. If a forged identity gets through next year, the bank can show what it tested, what it found and why it chose this preview.</span></div></li>
+    <li><div><b>A Shadow Run first</b><span>For 30 days the agent reads every live application beside the analysts and the outgoing vendor. Nothing it says is acted on. The bank compares its flags with what the analysts decided, by case type and by the country that issued the document.</span></div></li>
+    <li><div><b>Pay on Proof</b><span>A price per application the analysts accept as correctly read, with a monthly floor, and a holdback that pays out when two live numbers match the exam: the share of flags that analysts clear as honest, and the catch rate on a fresh set of forgeries the fraud team makes every quarter.</span></div></li>
+    <li><div><b>It starts at L1 Draft</b><span>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> terms, the agent drafts the extracted fields and the flags, and an analyst approves every application. Prefilling clean applications for a sampled review comes later, if the live record earns it. Refusing an account or reporting suspected fraud never becomes the agent's call alone.</span></div></li>
+  </ol>
+  <div class="prose" style="margin-top:22px">
+    <p>The exam doesn't retire after the award. Forgers learn. Every quarter the fraud team adds new forgeries, retires the ones that have leaked into general knowledge, and reruns the winner. A new model version gets the same exam before it touches a live customer.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="hard-h">
+  <div class="head"><div class="eyebrow">Hard parts in banking</div><h2 id="hard-h">What could go wrong</h2><p>This method makes a KYC tender more honest. It doesn't make it easy.</p></div>
+  <ul class="hard">
+    <li><b>The fraud team only knows the forgeries it knows</b>Real forgers are inventive, and an exam written by one team carries that team's blind spots. Rotate who writes the adversarial cases, add forgeries from an outside red team, and treat a perfect forgery score as a reason to write harder ones.</li>
+    <li><b>Synthetic documents have to look real</b>Real passports can't go to five bidders, so everything is synthetic. If the fakes are too tidy, or too obviously fake, the exam measures the wrong thing. Check them against real documents, with analysts who see thousands a week.</li>
+    <li><b>30 forgeries is a small sample</b>Catching 28 of 30 and catching 25 of 30 may not be a real difference. Refresh the set, run the top two again on new cases, and don't sign on a two-case margin.</li>
+    <li><b>False flags don't fall evenly</b>A preview can have a fine overall rate and still send people with Arabic or Thai documents to manual review far more often. Report the false-flag rate by issuing country and script, and put a ceiling on the gap in the exam itself.</li>
+    <li><b>The hidden set is a forger's training kit</b>A leaked set of the bank's own forgeries, with notes on which ones fooled which model, is valuable to the wrong people. Treat it like any other security asset: access logged, no copies, retired when it leaks.</li>
+    <li><b>The $50 and the $1,000 are guesses</b>Nobody knows exactly what a lost applicant or a missed forgery is worth. Write the assumptions down and rerun them. Here Saltmarsh &amp; Vey stays first at $20 or $100 a false flag, but at $100 a miss the confident model has the cheaper year. The whole tender turns on what a forgery costs.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="fit-h">
+  <div class="head"><div class="eyebrow">Where this fits</div><h2 id="fit-h">Go deeper</h2></div>
+  <div class="grid g3 fit">
+    <a class="card" href="../../architecture/"><h3>The architecture</h3><p>Seven parts and five rules: Problem Card, the Exam, the Sandbox, the Scoreboard, the Award, Paid Previews, Pay on Proof.</p><span class="go">Read the architecture &#8594;</span></a>
+    <a class="card" href="../../spec/"><h3>The spec</h3><p>The problem card, exam, scorecard and award record as JSON Schemas. The hidden set is described by a manifest and a fingerprint, never by its cases.</p><span class="go">Open the spec &#8594;</span></a>
+    <a class="card" href="../../explore/"><h3>The full explorer</h3><p>The same widget on Kestova Group's customs check, where the cheapest bid misses a gate instead of passing it.</p><span class="go">Open the explorer &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proven-autonomy/"><h3>Proven Autonomy</h3><p>The award starts the KYC agent at L1 Draft. Anything more is earned per task and per country, from what happens on live applications.</p><span class="go">See Proven Autonomy &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/shadow-run/"><h3>Shadow Run</h3><p>Thirty days beside the analysts and the outgoing vendor, its flags recorded and compared, nothing acted on.</p><span class="go">Agent Motif M8 &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/two-key-action/"><h3>Two-Key Action</h3><p>Refusing an account or reporting suspected fraud takes the agent's flag and a different person's key, counted in the system of record.</p><span class="go">Agent Motif M10 &#8594;</span></a>
+  </div>
+  <p style="margin:26px 0 22px">Which would you rather explain to your regulator: the forgery your agent let through, or the 11,000 honest customers it stopped?</p>
+  <nav class="grid g3 fit walk-nav" aria-label="More walkthroughs"><a class="card" href="../../industries/velmora/"><div class="eyebrow">Previous walkthrough</div><h3>Velmora Public Services</h3><p>Citizen-letter triage</p></a><a class="card" href="../../industries/"><div class="eyebrow">All industries</div><h3>Five buyers, five exams</h3><p>Back to the index</p></a><a class="card" href="../../industries/ashwick/"><div class="eyebrow">Next walkthrough</div><h3>Ashwick Health Network</h3><p>Clinical coding</p></a></nav>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want this architecture implemented in your organization?</strong> I help teams take it from spec to production.</p><a class="btn primary" href="https://muthu4all.github.io/#work-with-me">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Proof Before Price is an open architecture by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proof-before-price" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

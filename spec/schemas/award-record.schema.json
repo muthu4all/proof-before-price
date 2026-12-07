@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/proof-before-price/spec/schemas/award-record.schema.json",
+  "title": "Proof Before Price · Award Record",
+  "description": "Why this solution was picked, kept for as long as it runs: the exam and test-set fingerprint, the scorecard, the winner's versions, the people who decided, the normal contract steps, the preview fees paid, and how the exam carries on after the award. Draft v0.1.",
+  "type": "object",
+  "required": ["spec", "id", "exam", "scorecard", "decision", "winner", "procurement", "after_award"],
+  "additionalProperties": false,
+  "properties": {
+    "spec": { "const": "proof-before-price/award-record/v0.1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,80}$" },
+    "illustrative": { "type": "boolean" },
+    "exam": {
+      "type": "object",
+      "required": ["id", "version", "hidden_set_fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string" },
+        "hidden_set_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "scorecard": { "type": "string", "description": "The id of the locked scorecard." },
+    "decision": {
+      "type": "object",
+      "required": ["decided_at", "rationale", "approvers"],
+      "additionalProperties": false,
+      "properties": {
+        "decided_at": { "type": "string", "format": "date-time" },
+        "rationale": { "type": "string", "minLength": 40, "description": "The answer to 'why did we pick it?', in plain words." },
+        "approvers": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["role"],
+            "additionalProperties": false,
+            "properties": { "role": { "type": "string" }, "name": { "type": "string" } }
+          }
+        },
+        "shortlist": { "type": "array", "items": { "type": "string" } },
+        "references_checked": { "type": "boolean" },
+        "deviations_from_ranking": { "type": "string", "description": "If the award doesn't go to rank 1, why. Empty when it does." }
+      }
+    },
+    "winner": {
+      "type": "object",
+      "required": ["bidder_id", "name", "preview_version", "artifact_sha256", "rank"],
+      "additionalProperties": false,
+      "properties": {
+        "bidder_id": { "type": "string" },
+        "name": { "type": "string" },
+        "preview_version": { "type": "string" },
+        "artifact_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "models": { "type": "array", "items": { "type": "string" } },
+        "rank": { "type": "integer", "minimum": 1 },
+        "proof_score": { "type": "number" },
+        "price_usd": { "type": "number", "minimum": 0 }
+      }
+    },
+    "procurement": {
+      "type": "object",
+      "description": "The existing process, unchanged: contract, purchase order and vendor onboarding.",
+      "required": ["contract_ref", "purchase_order_ref", "vendor_onboarding"],
+      "additionalProperties": false,
+      "properties": {
+        "contract_ref": { "type": "string" },
+        "purchase_order_ref": { "type": "string" },
+        "vendor_onboarding": { "enum": ["complete", "in-progress", "not-started"] },
+        "system": { "type": "string" }
+      }
+    },
+    "preview_fees_paid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bidder_id", "amount_usd"],
+        "additionalProperties": false,
+        "properties": { "bidder_id": { "type": "string" }, "amount_usd": { "type": "number", "minimum": 0 } }
+      }
+    },
+    "losing_previews": { "enum": ["returned-and-deleted", "kept-under-license"], "description": "What happens to previews the buyer didn't buy." },
+    "after_award": {
+      "type": "object",
+      "required": ["acceptance_test", "regression"],
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_test": {
+          "type": "object",
+          "required": ["uses_exam", "refreshed_hidden_set"],
+          "additionalProperties": false,
+          "properties": {
+            "uses_exam": { "const": true },
+            "refreshed_hidden_set": { "type": "boolean" },
+            "gate": { "type": "string" }
+          }
+        },
+        "shadow_run": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "days": { "type": "integer", "minimum": 1 }, "pattern": { "type": "string" } }
+        },
+        "regression": {
+          "type": "object",
+          "required": ["on_every_new_version"],
+          "additionalProperties": false,
+          "properties": {
+            "on_every_new_version": { "const": true },
+            "covers": { "type": "array", "items": { "enum": ["model", "prompt", "tools", "code"] } }
+          }
+        },
+        "pay_on_proof": {
+          "type": "object",
+          "required": ["enabled"],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "price_per_accepted_result_usd": { "type": "number", "minimum": 0 },
+            "monthly_floor_usd": { "type": "number", "minimum": 0 },
+            "accepted_means": { "type": "string" }
+          },
+          "if": { "properties": { "enabled": { "const": true } } },
+          "then": { "required": ["price_per_accepted_result_usd", "monthly_floor_usd", "accepted_means"] }
+        },
+        "autonomy_start": {
+          "type": "object",
+          "description": "Where the winner starts in Proven Autonomy: at a level its exam record supports, never full trust.",
+          "required": ["level", "basis"],
+          "additionalProperties": false,
+          "properties": {
+            "level": { "enum": ["L0", "L1", "L2", "L3"] },
+            "action_class": { "type": "string" },
+            "basis": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

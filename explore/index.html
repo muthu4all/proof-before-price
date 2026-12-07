@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run the exam · Proof Before Price</title>
+<meta name="description" content="Run a buyer's exam on five illustrative bidders: change the weights, the cost of a wrong answer and the volume, turn hidden tests off, and watch the ranking move from price first to proof first.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/proof-before-price/explore/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Cheapest bid: $29k. Its real year one: $308k.">
+<meta property="og:description" content="Five previews, 200 hidden tests, weights frozen before the bids. Price is read last.">
+<meta property="og:url" content="https://muthu4all.github.io/proof-before-price/explore/">
+<meta property="og:image" content="https://muthu4all.github.io/proof-before-price/assets/og/explore.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Cheapest bid: $29k. Its real year one: $308k.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cheapest bid: $29k. Its real year one: $308k.">
+<meta name="twitter:description" content="Five previews, 200 hidden tests, weights frozen before the bids. Price is read last.">
+<meta name="twitter:image" content="https://muthu4all.github.io/proof-before-price/assets/og/explore.png">
+<meta name="theme-color" content="#F7F8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('pbp-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/explore.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explore.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" style="fill:var(--proof)"/><path d="M9 16.5 L14 21.5 L23.5 11" fill="none" style="stroke:var(--paper)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proof Before Price</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../architecture/">Architecture</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../explore/" aria-current="page">Explore</a></li>
+    <li><a class="link" href="../industries/">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo ex-hero">
+  <div>
+    <div class="eyebrow">Explore · Run the exam</div>
+    <h1>Five bids. One hidden exam. <span class="hl">Price read last.</span></h1>
+    <p class="lede">Kestova Group wants an AI agent that checks customs paperwork before a container leaves port. Five bidders built a working preview in the same 48-hour sandbox. Run the buyer's exam on all five. Then flip it to price first, and watch the cheapest bid win and cost the most.</p>
+    <p><span class="illus">Illustrative</span> <span class="muted">Every bidder, price and number on this page is made up to show the mechanics. The bidders are fictional.</span></p>
+  </div>
+</section>
+
+<section class="block ex" id="pbp-ex" data-scenario="kestova" aria-labelledby="ex-h">
+  <script type="application/json" class="pbp-data">{"slug":"kestova","title":"Kestova Group's customs-document check","unit":"shipment file","units":"files","question":"Does the commercial invoice match the packing list? Does the HS code match the goods? Is anything missing that will get the shipment held? Every bidder saw the same 50-file public sample. The buyer keeps 200 more files that no bidder has seen.","missHint":"A held container, a re-filed declaration, a penalty.","ffWhat":"someone's time","defaults":{"miss":250,"missMin":50,"missMax":2000,"missStep":50,"vol":20000,"vols":[5000,10000,20000,50000,100000,200000,500000],"w":{"acc":30,"qual":15,"run":10,"wrong":25,"price":20}},"buyer":"Kestova Group","job":"customs-document check","seed":5524,"hours":48,"gateAcc":0.7,"gateRun":250,"ffCost":15,"priceScale":100000,"runScale":300,"wrongScale":[50,100],"types":[{"id":"clean","name":"Clean digital","short":"Clean","hid":80,"hidP":16,"pub":30,"pubP":3,"mix":0.76,"prob":0.05,"what":"digital invoice and packing list; some quantities or values don't match","note":"digital invoice and packing list"},{"id":"scan","name":"Scanned bill of lading","label":"Scanned","short":"Scan","hid":50,"hidP":15,"pub":8,"pubP":2,"mix":0.16,"prob":0.1,"what":"a photographed or scanned bill of lading, sometimes skewed or stamped over","note":"skewed, stamped over, photographed"},{"id":"miss","name":"Missing document","label":"Missing doc","short":"Miss","hid":25,"hidP":20,"pub":5,"pubP":4,"mix":0.03,"prob":0.6,"what":"a certificate of origin or packing list that should be there and isn't","note":"a certificate or list that isn't there"},{"id":"hs","name":"HS-code check","label":"HS code","short":"HS","hid":30,"hidP":21,"pub":5,"pubP":4,"mix":0.04,"prob":0.6,"what":"does the declared HS code match the goods described?","note":"does the code match the goods?"},{"id":"adv","name":"Adversarial","short":"Adv","hid":15,"hidP":9,"pub":2,"pubP":1,"mix":0.01,"prob":0.5,"what":"look-alike values, an altered total, a near-miss HS code","note":"look-alike values, an altered total"}],"bidders":[{"id":"A","name":"Harlow & Penn Systems","price":38000,"H":[74,30,15,16,7],"P":[29,6,4,4,1],"qH":7.2,"qP":7.6,"bias":3,"cost":[0.07,0.15,0.08,0.09,0.12],"hrs":46,"style":"A general-purpose model reads every file","note":"a general-purpose model reads every file"},{"id":"B","name":"Meridel Works","price":52000,"H":[79,46,24,28,11],"P":[30,7,5,5,1],"qH":9.1,"qP":9,"bias":1.5,"cost":[0.16,0.34,0.18,0.21,0.28],"hrs":41,"style":"A larger model with a second-pass check and clear explanations","note":"a larger model with a second-pass check"},{"id":"C","name":"Brantley Ops","price":29000,"H":[70,8,14,18,6],"P":[29,3,4,4,1],"qH":6,"qP":6.6,"bias":2,"cost":[0.04,0.07,0.04,0.05,0.06],"hrs":30,"style":"A small model with no handling for scans","note":"a small model, no handling for scans"},{"id":"D","name":"Glossmere Labs","price":44000,"H":[78,24,12,14,2],"P":[30,8,5,5,2],"qH":6.4,"qP":9.4,"bias":3,"demo":true,"cost":[0.12,0.26,0.13,0.15,0.22],"hrs":47,"style":"Tuned hard on the public sample: polished, and brittle off it","note":"tuned hard on the public sample"},{"id":"E","name":"Tollbridge Codeworks","price":72000,"H":[74,40,25,29,12],"P":[30,6,5,5,1],"qH":7.6,"qP":7.7,"bias":0.15,"compiled":true,"cost":[0.004,0.05,0.004,0.006,0.03],"hrs":44,"style":"Compile-once: the model wrote the checks as code; a model reads only scans and odd cases","note":"compile-once: the model wrote the checks as code"}]}</script>
+  <div class="head">
+    <div class="eyebrow">The exam</div>
+    <h2 id="ex-h">Kestova Group's customs-document check</h2>
+    <p>Does the commercial invoice match the packing list? Does the HS code match the goods? Is anything missing that will get the shipment held? Every bidder saw the same 50-file public sample. The buyer keeps 200 more files that no bidder has seen.</p>
+  </div>
+
+  <div class="ex-card-row">
+    <div class="ex-mini">
+      <h3>The hidden set: 200 files</h3>
+      <div class="scroll-x"><table class="ex-types">
+        <thead><tr><th>Case type</th><th class="n">Hidden</th><th class="n">Public</th><th class="n hide-sm">Real mix</th></tr></thead>
+        <tbody>
+          <tr><td><b>Clean digital</b><br><span class="muted">digital invoice and packing list</span></td><td class="n">80</td><td class="n">30</td><td class="n hide-sm">76%</td></tr>
+          <tr><td><b>Scanned bill of lading</b><br><span class="muted">skewed, stamped over, photographed</span></td><td class="n">50</td><td class="n">8</td><td class="n hide-sm">16%</td></tr>
+          <tr><td><b>Missing document</b><br><span class="muted">a certificate or list that isn't there</span></td><td class="n">25</td><td class="n">5</td><td class="n hide-sm">3%</td></tr>
+          <tr><td><b>HS-code check</b><br><span class="muted">does the code match the goods?</span></td><td class="n">30</td><td class="n">5</td><td class="n hide-sm">4%</td></tr>
+          <tr><td><b>Adversarial</b><br><span class="muted">look-alike values, an altered total</span></td><td class="n">15</td><td class="n">2</td><td class="n hide-sm">1%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ex-fine">The hidden set is heavy on hard cases on purpose. Year-one cost uses each bidder's error rate by case type, applied to the real mix of files.</p>
+    </div>
+    <div class="ex-mini">
+      <h3>Gates and bidders</h3>
+      <ul class="ex-gatelist">
+        <li><b>Accuracy</b> at least 70% on the exam</li>
+        <li><b>Metered run cost</b> at most $250 per 1,000 files, measured in the sandbox, not quoted</li>
+        <li><b>Finished</b> inside the 48-hour time box</li>
+      </ul>
+      <ul class="ex-bidders">
+        <li><b>A</b> Harlow &amp; Penn Systems <span class="muted">a general-purpose model reads every file</span></li>
+        <li><b>B</b> Meridel Works <span class="muted">a larger model with a second-pass check</span></li>
+        <li><b>C</b> Brantley Ops <span class="muted">a small model, no handling for scans</span></li>
+        <li><b>D</b> Glossmere Labs <span class="muted">tuned hard on the public sample</span></li>
+        <li><b>E</b> Tollbridge Codeworks <span class="muted">compile-once: the model wrote the checks as code</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex-bar" role="group" aria-label="Explorer controls">
+    <div class="ex-btns">
+      <button type="button" class="ex-btn primary" data-act="play">Play</button>
+      <button type="button" class="ex-btn" data-act="reset">Reset</button>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-rank-l">Ranking</span>
+      <div class="ex-seg" data-ctl="rank" role="group" aria-labelledby="ex-rank-l">
+        <button type="button" data-v="proof" aria-pressed="true">Proof first</button>
+        <button type="button" data-v="price" aria-pressed="false">Price first</button>
+      </div>
+    </div>
+    <div class="ex-seg-wrap">
+      <span class="ex-seg-lbl" id="ex-hid-l">Hidden tests</span>
+      <div class="ex-seg" data-ctl="hidden" role="group" aria-labelledby="ex-hid-l">
+        <button type="button" data-v="on" aria-pressed="true">On</button>
+        <button type="button" data-v="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="ex-fig">
+    <div class="ex-canvas"><canvas role="img" aria-label="Five bidders' previews being marked by the buyer's harness, one lane each. Each lane is an answer sheet of exam cases grouped by case type, filling with green marks for right answers and red marks for wrong ones, with live accuracy, quality and metered run cost, and a sealed price that opens only when the scores lock. The scoreboard and tables below carry the same information as text."></canvas></div>
+    <figcaption>
+      <div class="legend ex-legend">
+        <span><i class="k-ai"></i>AI: each bidder's agent-built preview</span>
+        <span><i class="k-ok"></i>The buyer's harness, right answers, gates passed</span>
+        <span><i class="k-bad"></i>Wrong answer, gate missed</span>
+        <span><i class="k-sys"></i>Procurement systems you already run</span>
+      </div>
+      <p class="ex-cap" id="ex-cap"></p>
+    </figcaption>
+  </figure>
+  <p class="ex-take" id="ex-take" aria-live="polite"></p>
+
+  <div class="ex-split">
+    <div class="ex-panel" data-frozen>
+      <div class="ex-panel-h">
+        <h3>Problem card and weights</h3>
+        <span class="ex-lock" id="ex-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg><span class="lbl">Open: set these before the bids arrive</span></span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-miss">Cost of a missed problem <output data-out="miss"></output></label>
+        <input id="ex-miss" type="range" min="50" max="2000" step="50" value="250" data-ctl="miss">
+        <span class="ex-hint">A held container, a re-filed declaration, a penalty. A false flag costs $15 of someone's time.</span>
+      </div>
+      <div class="ex-ctl">
+        <label for="ex-vol">Files a year <output data-out="vol"></output></label>
+        <input id="ex-vol" type="range" min="0" max="6" step="1" value="2" data-ctl="vol">
+      </div>
+      <h4 class="ex-wh">Weights</h4>
+      <div class="ex-ctl"><label for="ex-w-acc">Accuracy on the exam <output data-out="w-acc"></output></label><input id="ex-w-acc" type="range" min="0" max="50" step="5" value="30" data-ctl="w-acc"></div>
+      <div class="ex-ctl"><label for="ex-w-qual">Quality rubric <output data-out="w-qual"></output></label><input id="ex-w-qual" type="range" min="0" max="50" step="5" value="15" data-ctl="w-qual"></div>
+      <div class="ex-ctl"><label for="ex-w-run">Metered run cost <output data-out="w-run"></output></label><input id="ex-w-run" type="range" min="0" max="50" step="5" value="10" data-ctl="w-run"></div>
+      <div class="ex-ctl"><label for="ex-w-wrong">Cost of wrong answers <output data-out="w-wrong"></output></label><input id="ex-w-wrong" type="range" min="0" max="50" step="5" value="25" data-ctl="w-wrong"></div>
+      <div class="ex-ctl"><label for="ex-w-price">Price <output data-out="w-price"></output></label><input id="ex-w-price" type="range" min="0" max="50" step="5" value="20" data-ctl="w-price"></div>
+      <p class="ex-fine">Rule 1: the exam comes before the bids. Once you press Play these lock, the way they would once bids open. Reset reopens the tender.</p>
+    </div>
+    <div class="ex-panel">
+      <div class="ex-panel-h"><h3>Year-one cost</h3></div>
+      <p class="ex-formula"><b>price</b> + <span class="r">run cost × files</span> + <span class="w">wrong answers × their cost</span></p>
+      <div class="ex-years" id="ex-year"></div>
+      <div class="legend ex-legend ex-ylegend"><span><i class="k-price"></i>Price</span><span><i class="k-ai"></i>Metered run cost</span><span><i class="k-bad"></i>Wrong answers</span></div>
+      <p class="ex-fine" id="ex-year-note"></p>
+    </div>
+  </div>
+
+  <h3 class="ex-th" id="ex-board-h">Scoreboard</h3>
+  <div class="scroll-x"><table class="ex-board" id="ex-board" aria-labelledby="ex-board-h">
+    <thead><tr><th class="n">Rank</th><th>Bidder</th><th class="n"><span class="hide-sm">Accuracy</span><span class="show-sm">Acc.</span></th><th class="n hide-sm">Quality</th><th class="n hide-sm">Run cost / 1,000</th><th class="n hide-sm">Misses / false flags<br><span class="ex-thsub">per 1,000 real files</span></th><th class="hide-sm">Gates</th><th class="n">Score</th><th class="n">Price</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Score is out of 100, weighted on scales fixed before the bids: accuracy from 0 at the 70% gate to 100 at 100%, quality ×10, run cost from 100 at $0 to 0 at $300 per 1,000, wrong answers from 100 at none to 0 at 50 misses and 100 false flags per 1,000 files, price from 100 at $0 to 0 at $100k. Under proof first, a bidder that misses any gate is out, whatever its score.</p>
+
+  <h3 class="ex-th" id="ex-fail-h">Where each preview fails</h3>
+  <div class="scroll-x"><table class="ex-fail" id="ex-fail" aria-labelledby="ex-fail-h">
+    <thead><tr><th>Bidder</th><th class="n"><span class="hide-sm">Clean digital</span><span class="show-sm">Clean</span></th><th class="n"><span class="hide-sm">Scanned</span><span class="show-sm">Scan</span></th><th class="n"><span class="hide-sm">Missing doc</span><span class="show-sm">Miss</span></th><th class="n"><span class="hide-sm">HS code</span><span class="show-sm">HS</span></th><th class="n"><span class="hide-sm">Adversarial</span><span class="show-sm">Adv</span></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="ex-fine">Wrong answers out of the cases marked so far, by case type. Darker red means a bigger share wrong.</p>
+
+  <h3 class="ex-th" id="ex-runs-h">Your runs</h3>
+  <div class="scroll-x"><table class="ex-runs" id="ex-runs" aria-labelledby="ex-runs-h">
+    <thead><tr><th class="n">Run</th><th>Ranking</th><th><span class="hide-sm">Hidden tests</span><span class="show-sm">Hidden</span></th><th class="n hide-sm">Weights A / Q / R / W / P</th><th class="n hide-sm">Miss cost</th><th class="n hide-sm">Files a year</th><th>Winner</th><th class="n"><span class="hide-sm">Winner&#8217;s real year one</span><span class="show-sm">Real year one</span></th><th class="n hide-sm">Cheapest bid's real year one</th></tr></thead>
+    <tbody><tr class="empty"><td colspan="9" class="muted">Each finished run adds a row. "Real" means measured on the hidden set, whatever the run showed.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="block" aria-labelledby="read-h">
+  <div class="head"><div class="eyebrow">How to read it</div><h2 id="read-h">Five answer sheets, marked by the buyer</h2></div>
+  <div class="prose">
+    <p>Each lane is one bidder's preview, the part their agent team built, so it carries the amber strip. The squares are exam files, grouped by case type. The buyer's harness, in green at the top, hands every preview the same file at the same moment and marks the answer: green if the preview got it right, red if it flagged a clean file or missed a real problem.</p>
+    <p>Accuracy, the quality rubric and the metered run cost tick up as the marking goes. The run cost is what the sandbox meter recorded for each file, not what the bidder says it will cost. The price sits in a sealed envelope on the right. Under proof first it opens only after the scores lock. Under price first it's open from the start, the way most tenders still work.</p>
+    <p>When the marking ends, the scores lock, the envelopes open and the lanes reorder by rank. The gray row at the bottom is the procurement you already run: shortlist, contract, purchase order, vendor onboarding. None of that changes. What changes is the evidence that arrives before it.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="look-h">
+  <div class="head"><div class="eyebrow">What to look for</div><h2 id="look-h">Five things to try</h2></div>
+  <ol class="steps">
+    <li><div><b>Run it once as it is.</b><span>Everyone looks fine on clean digital files. Then the scanned bills of lading arrive and Brantley Ops falls over. Glossmere Labs, perfect on the public sample, slips on scans and then falls apart on missing documents, HS codes and adversarial files.</span></div></li>
+    <li><div><b>Switch to Price first.</b><span>The cheapest bid goes to the top, gate missed and all. Now read its year-one cost. Count the wrong answers and the $29k bid is the most expensive one on the table.</span></div></li>
+    <li><div><b>Turn hidden tests off.</b><span>Scored only on the 50 files every bidder has already seen, Glossmere Labs gets everything right and wins. The marker on its year-one bar shows what the hidden set says it would really cost. That's the whole case for keeping the hidden set hidden.</span></div></li>
+    <li><div><b>Push the volume and the cost of a miss.</b><span>At 500,000 files a year and $2,000 a miss, metered run cost and missed problems swamp the price. Watch Tollbridge Codeworks, whose preview compiles to code, go from the priciest bid to the cheapest year one.</span></div></li>
+    <li><div><b>Try to change a weight after Play.</b><span>You can't. The weights lock the moment the exam runs, because a buyer who can move the weights after seeing the bids can pick any winner they like.</span></div></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="honest-h">
+  <div class="head"><div class="eyebrow">An honest note</div><h2 id="honest-h">What this explorer doesn't show</h2></div>
+  <div class="prose">
+    <p>Every number here is illustrative: the bidders, their prices, their scores, the cost of a missed problem and the mix of files. They're chosen to make the mechanics visible, not to describe any real vendor or any real port.</p>
+    <ul class="arrow">
+      <li>A preview is not production. Integration with a 20-year-old system, security review, support at 3 AM: 48 hours can't prove those. A preview proves the core.</li>
+      <li>Writing the exam is the hard part. A hidden set that doesn't look like real files will crown the wrong bidder just as confidently.</li>
+      <li>200 files is still a sample. Rates on small case types, like 15 adversarial files, swing a lot from one set to the next. Refresh the set and check twice before you sign.</li>
+      <li>Quality here is a single rubric number. In a real exam it comes from people and a calibrated model judge, scored blind where you can.</li>
+    </ul>
+    <p>The idea itself isn't only mine. The US Office of Management and Budget's memo <a href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf" target="_blank" rel="noopener">M-25-22</a> already says, in Section 4(d), that when evaluating proposals agencies must, "to the greatest extent practicable, test proposed solutions". This explorer is what that looks like when the test decides the order.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="next-h">
+  <div class="head"><div class="eyebrow">Go deeper</div><h2 id="next-h">Where this fits</h2></div>
+  <div class="grid g3 fit">
+    <a class="card" href="../architecture/"><h3>The architecture</h3><p>Seven parts and five rules: Problem Card, the Exam, the Sandbox, the Scoreboard, the Award, Paid Previews, Pay on Proof.</p><span class="go">Read the architecture &#8594;</span></a>
+    <a class="card" href="../spec/"><h3>The spec</h3><p>The problem card, exam, scorecard and award record as JSON Schemas, with Kestova Group's worked example.</p><span class="go">Open the spec &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/compile-once-enterprise/"><h3>Compile-Once</h3><p>Why Tollbridge Codeworks runs so cheaply: the model builds the checks once, and code runs them on every file.</p><span class="go">See Compile-Once &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/proven-autonomy/"><h3>Proven Autonomy</h3><p>The award isn't the end of the exam. The winner starts its track record at the level its exam supports, not with full trust.</p><span class="go">See Proven Autonomy &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/shadow-run/"><h3>Shadow Run</h3><p>After the award, run the winner beside your current process on live files before it decides anything.</p><span class="go">Agent Motif M8 &#8594;</span></a>
+    <a class="card" href="https://muthu4all.github.io/agent-motifs/replayable-receipt/"><h3>Replayable Receipt</h3><p>Every mark on the scoreboard should be replayable, so "why did we pick it?" has an answer a year later.</p><span class="go">Agent Motif M9 &#8594;</span></a>
+  </div>
+</section>
+
+<section class="block ex-cta" aria-labelledby="cta-h">
+  <h2 id="cta-h">Buying an AI solution in 2027? <span>Let's write your exam first.</span></h2>
+  <p>I'll help you turn the job into a problem card, a public preview question and a hidden test set, with the weights frozen before a single bid arrives.</p>
+  <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+</section>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Proof Before Price is an open architecture by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/proof-before-price" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

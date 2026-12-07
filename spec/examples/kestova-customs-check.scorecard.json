@@ -1,0 +1,764 @@
+{
+  "spec": "proof-before-price/scorecard/v0.1",
+  "id": "kestova-rtm-customs-scorecard-r1",
+  "illustrative": true,
+  "exam": {
+    "id": "kestova-rtm-customs-exam",
+    "version": "1.0",
+    "hidden_set_fingerprint": "f31825bbc3533fc49d79b0daf86dfaab83ac0ee0b32b2ea704f12342b6b941e3"
+  },
+  "harness": {
+    "name": "Kestova exam harness",
+    "version": "0.4.2",
+    "run_by": "buyer",
+    "quality_judges": {
+      "people": 3,
+      "model_judge": true,
+      "model_judge_calibrated_against_people": true,
+      "blind": true
+    },
+    "receipts": "sandbox://kestova-rtm/receipts/r1/"
+  },
+  "scores_locked_at": "2027-02-01T15:00:00Z",
+  "price_unsealed_at": "2027-02-01T15:30:00Z",
+  "bidders": [
+    {
+      "bidder": {
+        "id": "bidder-b",
+        "name": "Meridel Works",
+        "fictional": true
+      },
+      "preview": {
+        "version": "1.0",
+        "submitted_at": "2027-01-27T21:05:00Z",
+        "artifact_sha256": "65471f5ab5238b1ed9ac2f2b597565d49add6a75dc1bbedd2a738233e77d1b95",
+        "approach": "A larger model with a second-pass check and clear explanations"
+      },
+      "status": "ranked",
+      "metrics": [
+        {
+          "metric": "accuracy",
+          "value": 0.94,
+          "unit": "share right",
+          "points": 8.0,
+          "by_case_type": [
+            {
+              "case_type": "clean digital files",
+              "value": 0.9875,
+              "cases": 80,
+              "wrong": 1,
+              "missed_problems": 0,
+              "false_flags": 1
+            },
+            {
+              "case_type": "scanned bill of lading",
+              "value": 0.92,
+              "cases": 50,
+              "wrong": 4,
+              "missed_problems": 1,
+              "false_flags": 3
+            },
+            {
+              "case_type": "missing document",
+              "value": 0.96,
+              "cases": 25,
+              "wrong": 1,
+              "missed_problems": 0,
+              "false_flags": 1
+            },
+            {
+              "case_type": "HS-code check",
+              "value": 0.9333,
+              "cases": 30,
+              "wrong": 2,
+              "missed_problems": 2,
+              "false_flags": 0
+            },
+            {
+              "case_type": "adversarial: look-alike values, altered totals",
+              "value": 0.7333,
+              "cases": 15,
+              "wrong": 4,
+              "missed_problems": 2,
+              "false_flags": 2
+            }
+          ]
+        },
+        {
+          "metric": "quality",
+          "value": 9.1,
+          "unit": "rubric points of 10",
+          "points": 9.1
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "value": 227.15,
+          "unit": "USD per 1,000 exam cases",
+          "points": 2.43
+        },
+        {
+          "metric": "wrong_answer_cost_per_1000",
+          "value": 1531.23,
+          "unit": "USD per 1,000 production files",
+          "points": 8.91
+        }
+      ],
+      "gates": [
+        {
+          "metric": "accuracy",
+          "threshold": 0.7,
+          "value": 0.94,
+          "passed": true
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "threshold": 250,
+          "value": 227.15,
+          "passed": true
+        },
+        {
+          "metric": "time_to_finish_hours",
+          "threshold": 48,
+          "value": 41,
+          "passed": true
+        },
+        {
+          "metric": "data_stays_in_sandbox",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        },
+        {
+          "metric": "explains_each_decision",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        }
+      ],
+      "metered_cost": {
+        "per_1000_cases_usd": 227.15,
+        "production_mix_per_1000_usd": 192.6,
+        "measured_by": "buyer-meter"
+      },
+      "wrong_answers": {
+        "by_type": [
+          {
+            "error_type": "missed-problem",
+            "count_on_hidden_set": 5,
+            "cost_usd_each": 250,
+            "projected_per_1000": 4.46
+          },
+          {
+            "error_type": "false-flag",
+            "count_on_hidden_set": 7,
+            "cost_usd_each": 15,
+            "projected_per_1000": 27.69
+          }
+        ],
+        "projection": "hidden-set error rates by case type, applied to the production mix",
+        "projected_year_cost_usd": 30625
+      },
+      "time_to_finish_hours": 41,
+      "public_sample_accuracy": 0.96,
+      "proof_score": 7.79,
+      "total_score": 7.19,
+      "price": {
+        "amount_usd": 52000,
+        "basis": "Build plus first year of support",
+        "unsealed_at": "2027-02-01T15:30:00Z"
+      },
+      "year_one_cost_usd": 86477,
+      "rank": 1
+    },
+    {
+      "bidder": {
+        "id": "bidder-e",
+        "name": "Tollbridge Codeworks",
+        "fictional": true
+      },
+      "preview": {
+        "version": "1.0",
+        "submitted_at": "2027-01-28T06:30:00Z",
+        "artifact_sha256": "6ef761cbb57a8839baf336801919f61cb4d784d6e4dc2ed33781cd95b6fbdf48",
+        "approach": "Compile-once: the model wrote the checks as code; a model reads only scans and odd cases"
+      },
+      "status": "ranked",
+      "metrics": [
+        {
+          "metric": "accuracy",
+          "value": 0.9,
+          "unit": "share right",
+          "points": 6.67,
+          "by_case_type": [
+            {
+              "case_type": "clean digital files",
+              "value": 0.925,
+              "cases": 80,
+              "wrong": 6,
+              "missed_problems": 0,
+              "false_flags": 6
+            },
+            {
+              "case_type": "scanned bill of lading",
+              "value": 0.8,
+              "cases": 50,
+              "wrong": 10,
+              "missed_problems": 1,
+              "false_flags": 9
+            },
+            {
+              "case_type": "missing document",
+              "value": 1.0,
+              "cases": 25,
+              "wrong": 0,
+              "missed_problems": 0,
+              "false_flags": 0
+            },
+            {
+              "case_type": "HS-code check",
+              "value": 0.9667,
+              "cases": 30,
+              "wrong": 1,
+              "missed_problems": 1,
+              "false_flags": 0
+            },
+            {
+              "case_type": "adversarial: look-alike values, altered totals",
+              "value": 0.8,
+              "cases": 15,
+              "wrong": 3,
+              "missed_problems": 0,
+              "false_flags": 3
+            }
+          ]
+        },
+        {
+          "metric": "quality",
+          "value": 7.6,
+          "unit": "rubric points of 10",
+          "points": 7.6
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "value": 17.85,
+          "unit": "USD per 1,000 exam cases",
+          "points": 9.4
+        },
+        {
+          "metric": "wrong_answer_cost_per_1000",
+          "value": 2160.62,
+          "unit": "USD per 1,000 production files",
+          "points": 8.46
+        }
+      ],
+      "gates": [
+        {
+          "metric": "accuracy",
+          "threshold": 0.7,
+          "value": 0.9,
+          "passed": true
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "threshold": 250,
+          "value": 17.85,
+          "passed": true
+        },
+        {
+          "metric": "time_to_finish_hours",
+          "threshold": 48,
+          "value": 44,
+          "passed": true
+        },
+        {
+          "metric": "data_stays_in_sandbox",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        },
+        {
+          "metric": "explains_each_decision",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        }
+      ],
+      "metered_cost": {
+        "per_1000_cases_usd": 17.85,
+        "production_mix_per_1000_usd": 11.7,
+        "measured_by": "buyer-meter"
+      },
+      "wrong_answers": {
+        "by_type": [
+          {
+            "error_type": "missed-problem",
+            "count_on_hidden_set": 2,
+            "cost_usd_each": 250,
+            "projected_per_1000": 2.21
+          },
+          {
+            "error_type": "false-flag",
+            "count_on_hidden_set": 18,
+            "cost_usd_each": 15,
+            "projected_per_1000": 107.22
+          }
+        ],
+        "projection": "hidden-set error rates by case type, applied to the production mix",
+        "projected_year_cost_usd": 43212
+      },
+      "time_to_finish_hours": 44,
+      "public_sample_accuracy": 0.94,
+      "proof_score": 7.74,
+      "total_score": 6.75,
+      "price": {
+        "amount_usd": 72000,
+        "basis": "Build plus first year of support",
+        "unsealed_at": "2027-02-01T15:30:00Z"
+      },
+      "year_one_cost_usd": 115446,
+      "rank": 2
+    },
+    {
+      "bidder": {
+        "id": "bidder-a",
+        "name": "Harlow & Penn Systems",
+        "fictional": true
+      },
+      "preview": {
+        "version": "1.0",
+        "submitted_at": "2027-01-27T17:40:00Z",
+        "artifact_sha256": "be6ba490a872bb5121590df4a448824578e08b5e3a34f352b368c7cba6b57e77",
+        "approach": "A general-purpose model reads every file"
+      },
+      "status": "ranked",
+      "metrics": [
+        {
+          "metric": "accuracy",
+          "value": 0.71,
+          "unit": "share right",
+          "points": 0.33,
+          "by_case_type": [
+            {
+              "case_type": "clean digital files",
+              "value": 0.925,
+              "cases": 80,
+              "wrong": 6,
+              "missed_problems": 2,
+              "false_flags": 4
+            },
+            {
+              "case_type": "scanned bill of lading",
+              "value": 0.6,
+              "cases": 50,
+              "wrong": 20,
+              "missed_problems": 9,
+              "false_flags": 11
+            },
+            {
+              "case_type": "missing document",
+              "value": 0.6,
+              "cases": 25,
+              "wrong": 10,
+              "missed_problems": 9,
+              "false_flags": 1
+            },
+            {
+              "case_type": "HS-code check",
+              "value": 0.5333,
+              "cases": 30,
+              "wrong": 14,
+              "missed_problems": 13,
+              "false_flags": 1
+            },
+            {
+              "case_type": "adversarial: look-alike values, altered totals",
+              "value": 0.4667,
+              "cases": 15,
+              "wrong": 8,
+              "missed_problems": 6,
+              "false_flags": 2
+            }
+          ]
+        },
+        {
+          "metric": "quality",
+          "value": 7.2,
+          "unit": "rubric points of 10",
+          "points": 7.2
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "value": 98.17,
+          "unit": "USD per 1,000 exam cases",
+          "points": 6.73
+        },
+        {
+          "metric": "wrong_answer_cost_per_1000",
+          "value": 11603.52,
+          "unit": "USD per 1,000 production files",
+          "points": 1.71
+        }
+      ],
+      "gates": [
+        {
+          "metric": "accuracy",
+          "threshold": 0.7,
+          "value": 0.71,
+          "passed": true
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "threshold": 250,
+          "value": 98.17,
+          "passed": true
+        },
+        {
+          "metric": "time_to_finish_hours",
+          "threshold": 48,
+          "value": 46,
+          "passed": true
+        },
+        {
+          "metric": "data_stays_in_sandbox",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        },
+        {
+          "metric": "explains_each_decision",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        }
+      ],
+      "metered_cost": {
+        "per_1000_cases_usd": 98.17,
+        "production_mix_per_1000_usd": 84.4,
+        "measured_by": "buyer-meter"
+      },
+      "wrong_answers": {
+        "by_type": [
+          {
+            "error_type": "missed-problem",
+            "count_on_hidden_set": 39,
+            "cost_usd_each": 250,
+            "projected_per_1000": 40.64
+          },
+          {
+            "error_type": "false-flag",
+            "count_on_hidden_set": 19,
+            "cost_usd_each": 15,
+            "projected_per_1000": 96.23
+          }
+        ],
+        "projection": "hidden-set error rates by case type, applied to the production mix",
+        "projected_year_cost_usd": 232070
+      },
+      "time_to_finish_hours": 46,
+      "public_sample_accuracy": 0.88,
+      "proof_score": 2.85,
+      "total_score": 3.52,
+      "price": {
+        "amount_usd": 38000,
+        "basis": "Build plus first year of support",
+        "unsealed_at": "2027-02-01T15:30:00Z"
+      },
+      "year_one_cost_usd": 271758,
+      "rank": 3
+    },
+    {
+      "bidder": {
+        "id": "bidder-c",
+        "name": "Brantley Ops",
+        "fictional": true
+      },
+      "preview": {
+        "version": "1.0",
+        "submitted_at": "2027-01-26T23:10:00Z",
+        "artifact_sha256": "c8c96884cb20433f2c3e7f64aba796b83dc8e151b0f3ddf9e2cef300e226c832",
+        "approach": "A small model with no handling for scans"
+      },
+      "status": "excluded-gate",
+      "metrics": [
+        {
+          "metric": "accuracy",
+          "value": 0.58,
+          "unit": "share right",
+          "points": 0.0,
+          "by_case_type": [
+            {
+              "case_type": "clean digital files",
+              "value": 0.875,
+              "cases": 80,
+              "wrong": 10,
+              "missed_problems": 3,
+              "false_flags": 7
+            },
+            {
+              "case_type": "scanned bill of lading",
+              "value": 0.16,
+              "cases": 50,
+              "wrong": 42,
+              "missed_problems": 14,
+              "false_flags": 28
+            },
+            {
+              "case_type": "missing document",
+              "value": 0.56,
+              "cases": 25,
+              "wrong": 11,
+              "missed_problems": 9,
+              "false_flags": 2
+            },
+            {
+              "case_type": "HS-code check",
+              "value": 0.6,
+              "cases": 30,
+              "wrong": 12,
+              "missed_problems": 9,
+              "false_flags": 3
+            },
+            {
+              "case_type": "adversarial: look-alike values, altered totals",
+              "value": 0.4,
+              "cases": 15,
+              "wrong": 9,
+              "missed_problems": 5,
+              "false_flags": 4
+            }
+          ]
+        },
+        {
+          "metric": "quality",
+          "value": 6,
+          "unit": "rubric points of 10",
+          "points": 6.0
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "value": 49.88,
+          "unit": "USD per 1,000 exam cases",
+          "points": 8.34
+        },
+        {
+          "metric": "wrong_answer_cost_per_1000",
+          "value": 13919.99,
+          "unit": "USD per 1,000 production files",
+          "points": 0.06
+        }
+      ],
+      "gates": [
+        {
+          "metric": "accuracy",
+          "threshold": 0.7,
+          "value": 0.58,
+          "passed": false
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "threshold": 250,
+          "value": 49.88,
+          "passed": true
+        },
+        {
+          "metric": "time_to_finish_hours",
+          "threshold": 48,
+          "value": 30,
+          "passed": true
+        },
+        {
+          "metric": "data_stays_in_sandbox",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        },
+        {
+          "metric": "explains_each_decision",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        }
+      ],
+      "metered_cost": {
+        "per_1000_cases_usd": 49.88,
+        "production_mix_per_1000_usd": 45.4,
+        "measured_by": "buyer-meter"
+      },
+      "wrong_answers": {
+        "by_type": [
+          {
+            "error_type": "missed-problem",
+            "count_on_hidden_set": 40,
+            "cost_usd_each": 250,
+            "projected_per_1000": 43.22
+          },
+          {
+            "error_type": "false-flag",
+            "count_on_hidden_set": 44,
+            "cost_usd_each": 15,
+            "projected_per_1000": 207.64
+          }
+        ],
+        "projection": "hidden-set error rates by case type, applied to the production mix",
+        "projected_year_cost_usd": 278400
+      },
+      "time_to_finish_hours": 30,
+      "public_sample_accuracy": 0.82,
+      "proof_score": 2.19,
+      "total_score": 3.17,
+      "price": {
+        "amount_usd": 29000,
+        "basis": "Build plus first year of support",
+        "unsealed_at": "2027-02-01T15:30:00Z"
+      },
+      "year_one_cost_usd": 308308
+    },
+    {
+      "bidder": {
+        "id": "bidder-d",
+        "name": "Glossmere Labs",
+        "fictional": true
+      },
+      "preview": {
+        "version": "1.0",
+        "submitted_at": "2027-01-28T08:15:00Z",
+        "artifact_sha256": "be18d89c4a596690773ec73e9ae4fb1d2881f33d772c63ba0455ea304d2ced3c",
+        "approach": "Tuned hard on the public sample: polished, and brittle off it"
+      },
+      "status": "excluded-gate",
+      "metrics": [
+        {
+          "metric": "accuracy",
+          "value": 0.65,
+          "unit": "share right",
+          "points": 0.0,
+          "by_case_type": [
+            {
+              "case_type": "clean digital files",
+              "value": 0.975,
+              "cases": 80,
+              "wrong": 2,
+              "missed_problems": 0,
+              "false_flags": 2
+            },
+            {
+              "case_type": "scanned bill of lading",
+              "value": 0.48,
+              "cases": 50,
+              "wrong": 26,
+              "missed_problems": 11,
+              "false_flags": 15
+            },
+            {
+              "case_type": "missing document",
+              "value": 0.48,
+              "cases": 25,
+              "wrong": 13,
+              "missed_problems": 13,
+              "false_flags": 0
+            },
+            {
+              "case_type": "HS-code check",
+              "value": 0.4667,
+              "cases": 30,
+              "wrong": 16,
+              "missed_problems": 12,
+              "false_flags": 4
+            },
+            {
+              "case_type": "adversarial: look-alike values, altered totals",
+              "value": 0.1333,
+              "cases": 15,
+              "wrong": 13,
+              "missed_problems": 8,
+              "false_flags": 5
+            }
+          ]
+        },
+        {
+          "metric": "quality",
+          "value": 6.4,
+          "unit": "rubric points of 10",
+          "points": 6.4
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "value": 168.66,
+          "unit": "USD per 1,000 exam cases",
+          "points": 4.38
+        },
+        {
+          "metric": "wrong_answer_cost_per_1000",
+          "value": 11831.33,
+          "unit": "USD per 1,000 production files",
+          "points": 1.55
+        }
+      ],
+      "gates": [
+        {
+          "metric": "accuracy",
+          "threshold": 0.7,
+          "value": 0.65,
+          "passed": false
+        },
+        {
+          "metric": "run_cost_per_1000",
+          "threshold": 250,
+          "value": 168.66,
+          "passed": true
+        },
+        {
+          "metric": "time_to_finish_hours",
+          "threshold": 48,
+          "value": 47,
+          "passed": true
+        },
+        {
+          "metric": "data_stays_in_sandbox",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        },
+        {
+          "metric": "explains_each_decision",
+          "threshold": true,
+          "value": true,
+          "passed": true
+        }
+      ],
+      "metered_cost": {
+        "per_1000_cases_usd": 168.66,
+        "production_mix_per_1000_usd": 144.9,
+        "measured_by": "buyer-meter"
+      },
+      "wrong_answers": {
+        "by_type": [
+          {
+            "error_type": "missed-problem",
+            "count_on_hidden_set": 44,
+            "cost_usd_each": 250,
+            "projected_per_1000": 41.59
+          },
+          {
+            "error_type": "false-flag",
+            "count_on_hidden_set": 26,
+            "cost_usd_each": 15,
+            "projected_per_1000": 95.55
+          }
+        ],
+        "projection": "hidden-set error rates by case type, applied to the production mix",
+        "projected_year_cost_usd": 236627
+      },
+      "time_to_finish_hours": 47,
+      "public_sample_accuracy": 1,
+      "proof_score": 2.23,
+      "total_score": 2.91,
+      "price": {
+        "amount_usd": 44000,
+        "basis": "Build plus first year of support",
+        "unsealed_at": "2027-02-01T15:30:00Z"
+      },
+      "year_one_cost_usd": 283525
+    }
+  ]
+}

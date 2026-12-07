@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/proof-before-price/spec/schemas/problem-card.schema.json",
+  "title": "Proof Before Price · Problem Card",
+  "description": "The job in business terms, written by the buyer before any exam or bid: what goes in, what must come out, the volume, the systems it must fit, the data rules and the cost of a wrong answer by error type. Draft v0.1.",
+  "type": "object",
+  "required": [
+    "spec",
+    "id",
+    "title",
+    "buyer",
+    "job",
+    "volume",
+    "fits_with",
+    "data_rules",
+    "cost_of_wrong_answer"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec": {
+      "const": "proof-before-price/problem-card/v0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,80}$",
+      "description": "Stable identifier, referenced by the exam."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "illustrative": {
+      "type": "boolean",
+      "description": "True when the card is a worked example and every name and number in it is made up."
+    },
+    "buyer": {
+      "type": "object",
+      "required": [
+        "organization",
+        "unit",
+        "owner_role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "organization": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "owner_role": {
+          "type": "string",
+          "description": "The person accountable for the problem, by role."
+        }
+      }
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "job": {
+      "type": "object",
+      "required": [
+        "summary",
+        "inputs",
+        "outputs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/io"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/io"
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "volume": {
+      "type": "object",
+      "required": [
+        "per_year",
+        "unit",
+        "mix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "per_year": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "peak_per_day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "type": "string",
+          "description": "What one case is, e.g. one shipment file."
+        },
+        "mix": {
+          "type": "array",
+          "description": "The real mix of cases in production: what share of cases are of each type, and how often a case of that type holds a real problem. The scoreboard applies each preview's error rates to this mix, because a hidden set is weighted toward hard cases on purpose.",
+          "items": {
+            "type": "object",
+            "required": [
+              "case_type",
+              "share",
+              "problem_rate"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "case_type": {
+                "type": "string"
+              },
+              "share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "problem_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "fits_with": {
+      "type": "array",
+      "description": "The existing systems the solution must work with. They don't change; the solution fits them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "interface"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "interface": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "reads",
+              "writes",
+              "both"
+            ]
+          }
+        }
+      }
+    },
+    "data_rules": {
+      "type": "object",
+      "required": [
+        "residency",
+        "masking",
+        "may_leave_buyer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "residency": {
+          "type": "string"
+        },
+        "masking": {
+          "type": "string"
+        },
+        "personal_data": {
+          "type": "boolean"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "may_leave_buyer": {
+          "const": false,
+          "description": "Real data never leaves the buyer. Previews run on masked or synthetic data."
+        }
+      }
+    },
+    "cost_of_wrong_answer": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What one error of each type costs the buyer. The exam copies these, and the scoreboard multiplies them by the errors each preview makes.",
+      "items": {
+        "$ref": "#/$defs/error_cost"
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_run_cost_per_1000_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "latency_p95_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "must_explain_each_decision": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "io": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        }
+      }
+    },
+    "error_cost": {
+      "type": "object",
+      "required": [
+        "error_type",
+        "description",
+        "cost_usd",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "error_type": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "description": {
+          "type": "string"
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "description": "How the buyer arrived at the figure."
+        }
+      }
+    }
+  }
+}

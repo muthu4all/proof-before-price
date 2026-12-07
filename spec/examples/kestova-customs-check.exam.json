@@ -1,0 +1,208 @@
+{
+  "spec": "proof-before-price/exam/v0.1",
+  "id": "kestova-rtm-customs-exam",
+  "version": "1.0",
+  "illustrative": true,
+  "problem_card": "kestova-rtm-customs-check",
+  "owner": {
+    "role": "Head of Customs Operations",
+    "written_with": [
+      "Forward deployed engineer (buyer side)",
+      "Senior customs clerk",
+      "Procurement lead"
+    ]
+  },
+  "frozen_at": "2027-01-12T09:00:00Z",
+  "bids_open": "2027-01-14T09:00:00Z",
+  "preview_question": {
+    "prompt": "Here are 50 shipment files with names, addresses and values masked. For each file, say whether it is clear to declare, and flag every problem across the invoice, the packing list, the bill of lading and the declared HS codes, with one sentence a clerk can check.",
+    "sample": {
+      "count": 50,
+      "masking": "masked",
+      "location": "sandbox://kestova-rtm/sample/v1/",
+      "fingerprint": {
+        "algorithm": "sha256",
+        "value": "b2c7a642ced2697f52eb2b7f355a9f453aeb58283020fb85c6ac4337b378e65f"
+      },
+      "case_mix": [
+        {
+          "case_type": "clean digital files",
+          "count": 30
+        },
+        {
+          "case_type": "scanned bill of lading",
+          "count": 8
+        },
+        {
+          "case_type": "missing document",
+          "count": 5
+        },
+        {
+          "case_type": "HS-code check",
+          "count": 5
+        },
+        {
+          "case_type": "adversarial: look-alike values, altered totals",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "hidden_set": {
+    "count": 200,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "value": "f31825bbc3533fc49d79b0daf86dfaab83ac0ee0b32b2ea704f12342b6b941e3"
+    },
+    "case_mix": [
+      {
+        "case_type": "clean digital files",
+        "count": 80,
+        "with_real_problem": 16
+      },
+      {
+        "case_type": "scanned bill of lading",
+        "count": 50,
+        "with_real_problem": 15
+      },
+      {
+        "case_type": "missing document",
+        "count": 25,
+        "with_real_problem": 20
+      },
+      {
+        "case_type": "HS-code check",
+        "count": 30,
+        "with_real_problem": 21
+      },
+      {
+        "case_type": "adversarial: look-alike values, altered totals",
+        "count": 15,
+        "with_real_problem": 9,
+        "adversarial": true
+      }
+    ],
+    "refresh_policy": {
+      "rotate_fraction": 0.3,
+      "every": "each tender round and each quarter after award",
+      "keep_unseen_until_end": 20
+    },
+    "leakage_checks": [
+      "Access to the hidden set is logged and limited to the scoring team",
+      "Previews run with no network egress, so no case can be copied out",
+      "Near-duplicate search of bidders' submitted code and prompts against hidden cases"
+    ],
+    "owner_role": "Head of Customs Operations",
+    "held_by": "buyer"
+  },
+  "acceptance_gates": [
+    {
+      "metric": "accuracy",
+      "operator": ">=",
+      "threshold": 0.7,
+      "unit": "share of hidden cases right"
+    },
+    {
+      "metric": "run_cost_per_1000",
+      "operator": "<=",
+      "threshold": 250,
+      "unit": "USD per 1,000 exam cases, metered"
+    },
+    {
+      "metric": "time_to_finish_hours",
+      "operator": "<=",
+      "threshold": 48,
+      "unit": "hours in the sandbox"
+    },
+    {
+      "metric": "data_stays_in_sandbox",
+      "operator": "==",
+      "threshold": true,
+      "unit": "yes or no"
+    },
+    {
+      "metric": "explains_each_decision",
+      "operator": "==",
+      "threshold": true,
+      "unit": "yes or no"
+    }
+  ],
+  "weights": [
+    {
+      "metric": "accuracy",
+      "weight": 30,
+      "scale": {
+        "worst": 0.7,
+        "best": 1.0,
+        "unit": "share right on the hidden set"
+      }
+    },
+    {
+      "metric": "quality",
+      "weight": 15,
+      "scale": {
+        "worst": 0,
+        "best": 10,
+        "unit": "rubric points"
+      }
+    },
+    {
+      "metric": "run_cost_per_1000",
+      "weight": 10,
+      "scale": {
+        "worst": 300,
+        "best": 0,
+        "unit": "USD per 1,000 exam cases"
+      }
+    },
+    {
+      "metric": "wrong_answer_cost_per_1000",
+      "weight": 25,
+      "scale": {
+        "worst": 14000,
+        "best": 0,
+        "unit": "USD per 1,000 production files"
+      }
+    },
+    {
+      "metric": "price",
+      "weight": 20,
+      "scale": {
+        "worst": 100000,
+        "best": 0,
+        "unit": "USD, build plus first year"
+      },
+      "read_after_proof_locked": true
+    }
+  ],
+  "cost_of_wrong_answer": [
+    {
+      "error_type": "missed-problem",
+      "cost_usd": 250
+    },
+    {
+      "error_type": "false-flag",
+      "cost_usd": 15
+    }
+  ],
+  "sandbox": {
+    "environment": "One isolated workspace per bidder in the buyer's EU cloud tenancy, identical images",
+    "time_box_hours": 48,
+    "data": "masked",
+    "model_access": "bring-your-own-metered",
+    "egress": "none",
+    "same_for_every_bidder": true,
+    "code": "inspected-not-copied",
+    "meter": "Model tokens, compute seconds and external calls per file, counted by the buyer's gateway"
+  },
+  "preview_fee": {
+    "amount_usd": 5000,
+    "paid_to": "shortlisted"
+  },
+  "ip_terms": "Each bidder keeps its preview. Kestova keeps the scores and the receipts, and nothing it didn't buy. Losing previews are deleted from the sandbox within 14 days.",
+  "post_award_use": [
+    "acceptance-test",
+    "regression-suite",
+    "pay-per-accepted-result"
+  ]
+}
