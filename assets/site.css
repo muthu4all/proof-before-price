@@ -276,3 +276,8 @@ footer.site .sig b{color:var(--ink)}
 .ind-job{font:600 1.05rem var(--f-sans);color:var(--ink)}
 .walk-nav{margin-top:8px}
 .walk-nav .card .eyebrow{margin-bottom:8px}
+
+/* Star on GitHub (nav) */
+.nav a.star{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--ink);border:1.5px solid var(--rule);border-radius:999px;padding:5px 12px;white-space:nowrap;line-height:1.2}
+.nav a.star svg{width:14px;height:14px;color:var(--amber);flex:none}
+.nav a.star:hover{border-color:var(--amber)}
