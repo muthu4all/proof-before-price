@@ -79,6 +79,9 @@ Named, specified architectures for the agent era, by Muthukumar Subramanian: htt
 |---|---|---|
 | [The Compile-Once Enterprise](https://muthu4all.github.io/compile-once-enterprise/) | The LLM builds, code runs: models build tested programs once, plain code runs them | [repo](https://github.com/muthu4all/compile-once-enterprise) |
 | [Proven Autonomy](https://muthu4all.github.io/proven-autonomy/) | An AI agent's freedom, proven per task from verified outcomes, scoped and revocable | [repo](https://github.com/muthu4all/proven-autonomy) |
-| [Agent Motifs](https://muthu4all.github.io/agent-motifs/) | 14 small circuits that keep AI agents honest, each with an on/off simulation | [repo](https://github.com/muthu4all/agent-motifs) |
+| [Agent Motifs](https://muthu4all.github.io/agent-motifs/) | 22 small circuits that keep AI agents honest, each with an on/off simulation, plus System words for AI agents | [repo](https://github.com/muthu4all/agent-motifs) |
+| [Load-Bearing](https://muthu4all.github.io/load-bearing/) | Survey existing apps before AI agents lean on them: ten checks, one verdict, a scanner and a Handover Pack | [repo](https://github.com/muthu4all/load-bearing) |
+| [LIFT](https://muthu4all.github.io/lift-standard/) | An open standard for bringing AI into existing applications: Look, Identify, Fit, Tend, with a board record and 16 templates | [repo](https://github.com/muthu4all/lift-standard) |
+| [The Legend](https://muthu4all.github.io/legend/) | Every concept in the Atlas, one address each: agents, patterns, architecture and system design, with a classic and an agent view |  |
 
 If this is useful to you, a star on the repo helps other people find it. Questions, critiques and real-world cases are welcome in [Discussions](https://github.com/muthu4all/proof-before-price/discussions).
